@@ -1,8 +1,8 @@
 {
  "name": "王工存储指数",
  "url": "https://wangyufeng.org/storage-trend/",
- "generated_at": "2026-11-29T07:31:45Z",
- "as_of": "2026-11-29",
+ "generated_at": "2026-11-30T07:32:02Z",
+ "as_of": "2026-11-30",
  "cycle": {
   "state": "分化",
   "ready_count": 7,
@@ -673,7 +673,7 @@
    "value_text": "129",
    "unit": "天",
    "date": "2026-09-30",
-   "freshness": "fresh",
+   "freshness": "watch",
    "cycle": null,
    "trend": {
     "direction": "up",
@@ -866,7 +866,7 @@
    "name": "存储厂商官方经营指标",
    "url": null,
    "date": "2026-09-30",
-   "freshness": "fresh"
+   "freshness": "watch"
   },
   {
    "name": "X 存储讨论公开样本",
