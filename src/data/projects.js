@@ -37,9 +37,9 @@ export const allProjects = [
   },
   {
     name: '所有地块的描述 · EU5 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-11-12 当前订阅 3,002；专题页 eu5-descriptions 要一起改
+    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 4,389；专题页 eu5-descriptions 要一起改
     description: '给游戏里 28,316 个空白地块补上中英文历史介绍',
-    stats: 'Steam 创意工坊 3,000+ 订阅',
+    stats: 'Steam 创意工坊 4,300+ 订阅',
     sticker: 'eu5',
     featured: true,
     url: 'https://wangyufeng.org/eu5-descriptions/',
@@ -50,9 +50,9 @@ export const allProjects = [
   },
   {
     name: '所有历史人物的描述 · EU5 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-11-12 当前订阅 796
+    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 1,898
     description: '给 7,789 位历史人物补上中英文生平，悬停头像直接看',
-    stats: 'Steam 创意工坊 700+ 订阅',
+    stats: 'Steam 创意工坊 1,800+ 订阅',
     sticker: 'eu5-characters',
     featured: true,
     url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3833397845',
@@ -63,9 +63,9 @@ export const allProjects = [
   },
   {
     name: '所有省份和伟大工程的描述 · EU4 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-11-12 当前订阅 887
+    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 1,292
     description: '给 3,272 个省份和 139 座伟大工程补上中英文介绍',
-    stats: 'Steam 创意工坊 800+ 订阅',
+    stats: 'Steam 创意工坊 1,200+ 订阅',
     sticker: 'eu4',
     featured: true,
     url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3833082096',
