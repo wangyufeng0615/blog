@@ -10,7 +10,8 @@
     "test:land-below-wind-edge": "node --test cloudflare/land-below-wind-router.test.js",
     "deploy:land-below-wind-edge": "npx wrangler deploy --config wrangler.land-below-wind.jsonc",
     "test": "node --test scripts/*.test.js cloudflare/*.test.js",
-    "check:output": "node scripts/check-output.js"
+    "check:output": "node scripts/check-output.js",
+    "deploy": "npm run build && npm run check:output && npx wrangler deploy --config wrangler.blog.jsonc"
   },
   "dependencies": {
     "react": "^18.2.0",

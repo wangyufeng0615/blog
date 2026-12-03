@@ -48,6 +48,13 @@ jobs:
       - name: Validate generated pages and assets
         run: npm run check:output
 
+      - name: Deploy to Cloudflare Workers (primary hosting)
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 5f06d4b77cc6c795bad42751fe2a9a7c
+        run: npx wrangler deploy --config wrangler.blog.jsonc
+
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

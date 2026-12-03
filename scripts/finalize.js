@@ -186,3 +186,20 @@ const extras = [...entries].filter(([url]) => !seen.has(url)).map(([url, date]) 
 sitemap = sitemap.replace('</urlset>', extras + '\n</urlset>');
 fs.writeFileSync(sitemapFile, sitemap);
 console.log(`✓ Finalized ${entries.size} HTML pages; radar data is independently cacheable`);
+
+// Edge caching rules for Cloudflare Workers Static Assets
+fs.writeFileSync(path.join(dist, '_headers'), `/ball-moving/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/galton/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/storage-radar/avatars/*
+  Cache-Control: public, max-age=31536000, immutable
+/robots.txt
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/llms.txt
+  Cache-Control: public, max-age=3600
+`);
