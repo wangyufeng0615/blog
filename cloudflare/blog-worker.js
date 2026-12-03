@@ -90,7 +90,33 @@ export default {
       }
     }
 
-    const assetRes = await env.ASSETS.fetch(request);
+    let assetRes;
+    if (path.endsWith('/')) {
+      assetRes = await env.ASSETS.fetch(new Request(new URL(`${path}index.html`, url.origin).toString(), { method: request.method }));
+    } else {
+      assetRes = await env.ASSETS.fetch(request);
+      if (assetRes.status === 404 && !path.includes('.')) {
+        const dirProbe = await env.ASSETS.fetch(new Request(new URL(`${path}/index.html`, url.origin).toString(), { method: 'HEAD' }));
+        if (dirProbe.ok) {
+          return new Response(null, {
+            status: 301,
+            headers: { Location: `${path}/${url.search}`, 'Cache-Control': 'public, max-age=3600' },
+          });
+        }
+      }
+    }
+
+    if (assetRes.status === 404) {
+      const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString(), { method: request.method }));
+      if (nf.ok) {
+        return new Response(request.method === 'HEAD' ? null : nf.body, {
+          status: 404,
+          headers: nf.headers,
+        });
+      }
+      return assetRes;
+    }
+
     const ct = (assetRes.headers.get('Content-Type') || '').toLowerCase();
     if (!ct.startsWith('text/html')) return assetRes;
 
