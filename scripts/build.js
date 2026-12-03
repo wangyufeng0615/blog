@@ -77,6 +77,7 @@ function readPosts() {
         isoDate: data.date ? new Date(data.date).toISOString() : '',
         modifiedDate: data.modified ? formatDate(data.modified) : sourceModified([`posts/${dir}/index.md`], formatDate(data.date)),
         content: htmlContent,
+        rawMarkdown: mdContent,
         description,
         dir,
         type: 'markdown',
@@ -837,7 +838,7 @@ The homepage is the best human-readable overview. For automated reading, prefer 
 
 - [Stellaris text archive / 群星文库](${SITE_URL}/stellaris/llms.txt): Complete 4.5.2 official English/Chinese text corpus, scope and lookup guide.
 - [Stellaris JSON catalog](${SITE_URL}/stellaris/catalog.json): Every source group, lossless Markdown/JSON exports and exact namespace:key lookup shards.
-- [EU5 mod wiki llms.txt / EU5 模组百科](https://eu5.wangyufeng.org/llms.txt): Bilingual wiki of my three Europa Universalis V description mods, with URL scheme, data endpoints and license.
+- [Paradox mod lore wiki llms.txt / P 社 Mod 百科](https://lore.wangyufeng.org/llms.txt): Multilingual encyclopedia of EU5, EU4, CK3, and Victoria 3 mods, with Markdown negotiation and data endpoints.
 
 ## Featured works
 
@@ -859,14 +860,48 @@ ${writingEntries.slice(0, 30).map((post) => `- [${post.title}](${post.url}): ${p
   fs.writeFileSync(path.join(DIST_DIR, 'projects.json'), JSON.stringify(projectIndex, null, 2));
   fs.writeFileSync(path.join(DIST_DIR, 'posts.json'), JSON.stringify(postIndex, null, 2));
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llms);
+  fs.writeFileSync(path.join(DIST_DIR, 'index.md'), llms);
+
+  // Clean Markdown copies for every Markdown post (used by Accept: text/markdown & direct .md access)
+  let mdCount = 0;
+  for (const post of posts) {
+    if (post.type !== 'markdown' || !post.rawMarkdown) continue;
+    const body = post.rawMarkdown.replace(/\((images\/[^)]+)\)/g, `(/posts/${post.slug}/$1)`).replace(/src="images\//g, `src="/posts/${post.slug}/images/`);
+    const mdDoc = `# ${post.title}\n\n- Date: ${post.date || ''}\n- Author: 王雨峰 (${SITE_URL}/)\n- Canonical: ${SITE_URL}${post.url}\n\n${body.trim()}\n`;
+    fs.writeFileSync(path.join(DIST_DIR, 'posts', `${post.slug}.md`), mdDoc);
+    mdCount++;
+  }
+
+  // RFC 9727 API Catalog
+  const wellKnownDir = path.join(DIST_DIR, '.well-known');
+  fs.mkdirSync(wellKnownDir, { recursive: true });
+  const apiCatalog = {
+    linkset: [
+      {
+        anchor: `${SITE_URL}/`,
+        'service-doc': [{ href: `${SITE_URL}/llms.txt`, type: 'text/markdown' }],
+        describedby: [{ href: `${SITE_URL}/llms.txt`, type: 'text/markdown' }],
+        item: [
+          { href: `${SITE_URL}/projects.json`, type: 'application/json' },
+          { href: `${SITE_URL}/posts.json`, type: 'application/json' },
+          { href: `${SITE_URL}/sitemap.xml`, type: 'application/xml' },
+          { href: `${SITE_URL}/storage-trend/latest.json`, type: 'application/json' },
+          { href: `${SITE_URL}/outer-wilds-clues/graph.json`, type: 'application/json' },
+          { href: `${SITE_URL}/stellaris/catalog.json`, type: 'application/json' },
+        ],
+      },
+    ],
+  };
+  fs.writeFileSync(path.join(wellKnownDir, 'api-catalog'), JSON.stringify(apiCatalog, null, 2) + '\n');
   console.log('✓ projects.json');
   console.log('✓ posts.json');
-  console.log('✓ llms.txt');
+  console.log(`✓ llms.txt, index.md, ${mdCount} post .md files, .well-known/api-catalog`);
 }
 
 // 生成 robots.txt
 function generateRobots() {
   const content = `User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://wangyufeng.org/sitemap.xml

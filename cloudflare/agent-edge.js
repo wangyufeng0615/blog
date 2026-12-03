@@ -1,0 +1,135 @@
+const SITE = 'https://wangyufeng.org';
+const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
+const DISCOVERY_LINKS = [
+  '</llms.txt>; rel="describedby"; type="text/markdown"',
+  '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+  '</.well-known/api-catalog>; rel="api-catalog"',
+];
+const API_CATALOG = JSON.stringify({
+  linkset: [
+    {
+      anchor: `${SITE}/`,
+      'service-doc': [{ href: `${SITE}/llms.txt`, type: 'text/markdown' }],
+      describedby: [{ href: `${SITE}/llms.txt`, type: 'text/markdown' }],
+      item: [
+        { href: `${SITE}/projects.json`, type: 'application/json' },
+        { href: `${SITE}/posts.json`, type: 'application/json' },
+        { href: `${SITE}/sitemap.xml`, type: 'application/xml' },
+        { href: `${SITE}/storage-trend/latest.json`, type: 'application/json' },
+        { href: `${SITE}/outer-wilds-clues/graph.json`, type: 'application/json' },
+        { href: `${SITE}/stellaris/catalog.json`, type: 'application/json' },
+      ],
+    },
+  ],
+}, null, 2);
+
+const STATIC_EXT_RE = /\.(?:js|mjs|css|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|eot|wasm|gz|br|zst|mp4|webm|mp3|ogg|pdf|json|xml|txt|md|map|bin|glb)$/i;
+
+export function wantsMarkdown(acceptHeader) {
+  const a = (acceptHeader || '').toLowerCase();
+  if (!a.includes('text/markdown')) return false;
+  if (!a.includes('text/html')) return true;
+  return a.indexOf('text/markdown') < a.indexOf('text/html');
+}
+
+export function markdownTargetForPath(pathname) {
+  if (pathname === '/' || pathname === '/index.html') return { mdPath: '/index.md', canonical: '/' };
+  const postMatch = pathname.match(/^\/posts\/([A-Za-z0-9._-]+?)(?:\.html|\/?)$/);
+  if (postMatch) return { mdPath: `/posts/${postMatch[1]}.md`, canonical: `/posts/${postMatch[1]}.html` };
+  if (pathname === '/storage-trend/' || pathname === '/storage-trend/index.html') {
+    return { mdPath: '/storage-trend/index.md', canonical: '/storage-trend/' };
+  }
+  if (pathname === '/stellaris/' || pathname === '/stellaris/index.html') {
+    return { mdPath: '/stellaris/llms.txt', canonical: '/stellaris/' };
+  }
+  if (pathname === '/outer-wilds-clues/' || pathname === '/outer-wilds-clues/index.html') {
+    return { mdPath: '/outer-wilds-clues/llms.txt', canonical: '/outer-wilds-clues/' };
+  }
+  return null;
+}
+
+function appendVary(headers, token) {
+  const cur = headers.get('Vary');
+  if (!cur) {
+    headers.set('Vary', token);
+  } else if (!cur.toLowerCase().split(',').map((s) => s.trim()).includes(token.toLowerCase())) {
+    headers.set('Vary', `${cur}, ${token}`);
+  }
+}
+
+export default {
+  async fetch(request) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return fetch(request);
+    }
+
+    const url = new URL(request.url);
+    const path = url.pathname;
+
+    if (path === '/.well-known/api-catalog') {
+      return new Response(request.method === 'HEAD' ? null : API_CATALOG, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/linkset+json; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+          'Content-Signal': CONTENT_SIGNAL,
+          'X-Content-Type-Options': 'nosniff',
+        },
+      });
+    }
+
+    if (
+      path.startsWith('/api/') ||
+      path.startsWith('/cdn-cgi/') ||
+      path === '/home' ||
+      path.startsWith('/home/') ||
+      STATIC_EXT_RE.test(path)
+    ) {
+      return fetch(request);
+    }
+
+    const mdTarget = markdownTargetForPath(path);
+    if (mdTarget && wantsMarkdown(request.headers.get('Accept'))) {
+      const mdUrl = new URL(mdTarget.mdPath, url.origin);
+      const mdRes = await fetch(new Request(mdUrl.toString(), { method: request.method }), {
+        cf: { cacheTtl: 600, cacheEverything: true },
+      });
+      if (mdRes.ok) {
+        const text = request.method === 'HEAD' ? '' : await mdRes.text();
+        const headers = new Headers({
+          'Content-Type': 'text/markdown; charset=utf-8',
+          'Cache-Control': 'public, max-age=600, s-maxage=3600',
+          'Content-Signal': CONTENT_SIGNAL,
+          Vary: 'Accept',
+          Link: [`<${SITE}${mdTarget.canonical}>; rel="canonical"`, ...DISCOVERY_LINKS].join(', '),
+          'X-Robots-Tag': 'noindex',
+          'X-Content-Type-Options': 'nosniff',
+        });
+        if (request.method !== 'HEAD') {
+          headers.set('x-markdown-tokens', String(Math.max(1, Math.round(text.length / 4))));
+        }
+        return new Response(request.method === 'HEAD' ? null : text, { status: 200, headers });
+      }
+    }
+
+    const upstream = await fetch(request);
+    const ct = (upstream.headers.get('Content-Type') || '').toLowerCase();
+    if (!ct.startsWith('text/html')) return upstream;
+
+    const headers = new Headers(upstream.headers);
+    const links = [...DISCOVERY_LINKS];
+    if (mdTarget) {
+      links.push(`<${mdTarget.mdPath}>; rel="alternate"; type="text/markdown"`);
+    }
+    const existingLink = headers.get('Link');
+    headers.set('Link', existingLink ? `${existingLink}, ${links.join(', ')}` : links.join(', '));
+    headers.set('Content-Signal', CONTENT_SIGNAL);
+    appendVary(headers, 'Accept');
+
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
+      headers,
+    });
+  },
+};

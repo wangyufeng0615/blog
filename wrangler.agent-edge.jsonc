@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "blog-agent-edge",
+  "main": "./cloudflare/agent-edge.js",
+  "compatibility_date": "2026-08-04",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "wangyufeng.org/*",
+      "zone_name": "wangyufeng.org"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.2
+  }
+}
