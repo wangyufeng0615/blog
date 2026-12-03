@@ -19,6 +19,6 @@
 
 ## 首页分栏
 
-- 左栏「作品」只显示 `src/data/projects.js` 里带 `featured: true` 的项目，其余项目自动进「车库杂物」；调整精选只改这个字段
+- 左栏「作品」只显示 `src/data/projects.js` 里带 `featured: true` 的项目，按 `workGroups` / `group` 分组展示，其余项目自动进「车库杂物」；调整精选或分类只改这两个字段
 - 右栏「专题页面」列出自定义 HTML 文章，但会自动去掉 URL 已在 `projects.js` 里的页面，避免和作品、车库杂物重复
 - 项目可选 `stats` 字段，显示在作品描述下方；数字是写死的，更新时注明数据来源和截止日期

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Layout } from './Layout.jsx';
-import { allProjects } from '../data/projects.js';
+import { allProjects, workGroups } from '../data/projects.js';
 import { friendLinks } from '../data/friends.js';
 
 export function HomePage({ posts }) {
@@ -9,6 +9,10 @@ export function HomePage({ posts }) {
   const pages = posts.filter((p) => p.type === 'custom' && !projectUrls.has(`https://wangyufeng.org${p.url}`));
   const articles = posts.filter((p) => p.type !== 'custom');
   const works = allProjects.filter((p) => p.featured);
+  const groupedWorks = [
+    ...workGroups.map((name) => ({ name, items: works.filter((p) => p.group === name) })),
+    { name: '其他', items: works.filter((p) => !workGroups.includes(p.group)) },
+  ].filter((g) => g.items.length > 0);
   const garage = allProjects.filter((p) => !p.featured);
 
   const entry = (post) => (
@@ -38,18 +42,23 @@ export function HomePage({ posts }) {
 
           <section className="home-works">
             <h2 className="home-h2">作品</h2>
-            <ul className="works-list">
-              {works.map((p) => (
-                <li key={p.name} className="work">
-                  <span className={`work-sticker work-sticker-${p.sticker}`} aria-hidden="true"></span>
-                  <span className="work-text">
-                    <a className="work-name" href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
-                    <span className="work-desc">{p.description}</span>
-                    {p.stats && <span className="work-stats">{p.stats}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {groupedWorks.map((group) => (
+              <div key={group.name} className="work-group">
+                <h3 className="work-group-title">{group.name}</h3>
+                <ul className="works-list">
+                  {group.items.map((p) => (
+                    <li key={p.name} className="work">
+                      <span className={`work-sticker work-sticker-${p.sticker}`} aria-hidden="true"></span>
+                      <span className="work-text">
+                        <a className="work-name" href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+                        <span className="work-desc">{p.description}</span>
+                        {p.stats && <span className="work-stats">{p.stats}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
 
           <section className="home-garage">
