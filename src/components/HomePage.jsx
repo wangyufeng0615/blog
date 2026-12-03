@@ -32,8 +32,6 @@ export function HomePage({ posts }) {
           <header className="home-header">
             <div className="campfire" aria-hidden="true"></div>
             <h1 className="home-name">王雨峰的博客</h1>
-            <p className="home-tagline">「人类在黑夜中的一种本能，也许就是和自己信任的人，围绕在篝火面前取暖。」</p>
-            <p className="home-source">—— 《<a href="/posts/20251207.html">AI时代的篝火</a>》</p>
             <nav className="hero-links">
               <a href="https://github.com/wangyufeng0615" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="mailto:alanwang424@gmail.com">Email</a>

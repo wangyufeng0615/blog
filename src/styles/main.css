@@ -170,22 +170,6 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
   margin-bottom: 14px;
 }
 
-.home-tagline {
-  font-family: var(--sp-cn);
-  font-size: 13.5px;
-  color: var(--sp-ink2);
-  line-height: 1.9;
-  margin-bottom: 6px;
-}
-.home-source {
-  font-family: var(--sp-mono);
-  font-size: 11.5px;
-  color: var(--sp-ink3);
-  margin-bottom: 18px;
-}
-.home-source a { color: var(--sp-ink3); }
-.home-source a:hover { color: var(--sp-fire); }
-
 .home-bio {
   font-family: var(--sp-cn);
   font-size: 13.5px;
