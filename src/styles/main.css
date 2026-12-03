@@ -579,9 +579,40 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
 }
 
 .post-content img {
+  display: block;
   max-width: 100%;
+  height: auto;
   margin: 20px 0;
   border-radius: 4px;
+}
+
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.post-content th,
+.post-content td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.post-content th {
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1.5px solid #d6ccb8;
+  background: rgba(235, 227, 212, 0.45);
+}
+
+.post-content td {
+  font-variant-numeric: tabular-nums;
+}
+
+.post-content tbody tr:last-child td {
+  border-bottom-color: #d6ccb8;
 }
 
 .post-footer {
