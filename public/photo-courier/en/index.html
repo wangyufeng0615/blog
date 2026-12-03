@@ -174,7 +174,7 @@
         <p class="lead">Copy the connection details once, and the AI agent on your computer can find and view photos on your iPhone over Wi-Fi or a cable. You approve every connection on your phone, and nothing goes through a developer server.</p>
         <div class="get">
           <a class="button" href="https://apps.apple.com/app/apple-store/id6800279514?pt=128786108&amp;ct=web-landing-en&amp;mt=8">Download on the App Store</a>
-          <p>Free for iPhone and iPad.</p>
+          <p>Free &amp; <a href="https://github.com/wangyufeng0615/photo-courier">open source (MIT)</a>, for iPhone and iPad.</p>
         </div>
       </header>
 
@@ -190,11 +190,12 @@
       <section>
         <h2>Privacy and control</h2>
         <ul class="points">
-        <li><strong>Foreground only</strong><span>Access works only while the app is open on screen. Leaving it disconnects immediately and revokes tokens.</span></li>
-        <li><strong>Only what you allow</strong><span>Hand-pick a few photos to share just those. Agents can also filter by album or Favorites, or leave out screenshots.</span></li>
-        <li><strong>Direct and local</strong><span>Photos travel over local HTTPS from your phone to your computer, with a public-key pin that prevents impersonation. No developer server, account, ads, or analytics.</span></li>
-        <li><strong>Read-only, nothing kept</strong><span>Never edits or deletes your photos. Temporary copies are deleted right after sending.</span></li>
-        <li><strong>Transparent instructions</strong><span>Read the exact guide (skill) sent to your agent inside the app.</span></li>
+        <li><strong>Open source &amp; verifiable</strong><span><a href="https://github.com/wangyufeng0615/photo-courier">MIT-licensed on GitHub</a>. Works on Airplane Mode + local Wi-Fi, with zero external domains in iOS App Privacy Report.</span></li>
+        <li><strong>Zero-permission picker</strong><span>Hand-pick a few photos via iOS’s system picker without granting Photo Library access; optional library search defaults to the last 30 days (or 7 days / all).</span></li>
+        <li><strong>GPS off by default</strong><span>Previews strip EXIF/GPS and metadata omits GPS unless you opt in. Original exports and batches over 20 previews require a second tap on your phone.</span></li>
+        <li><strong>Offline on-device OCR</strong><span>Search receipts, notes, and screenshots via offline Apple Vision on your iPhone—unrelated photos never leave your device.</span></li>
+        <li><strong>Foreground only, direct HTTPS</strong><span>Transfers over local HTTPS with public-key pinning. Single-use temp copies are wiped on download or when you leave the app.</span></li>
+        <li><strong>Transparent skill</strong><span>Read the exact instructions given to your agent inside the app. No accounts, ads, or third-party SDKs.</span></li>
         </ul>
       </section>
 
@@ -216,6 +217,7 @@
     </main>
     <footer>
       <div class="links">
+        <a href="https://github.com/wangyufeng0615/photo-courier">GitHub Source</a>
         <a href="../support/">Support</a>
         <a href="../privacy/">Privacy Policy</a>
         <a href="../skill/SKILL.md">Agent skill</a>

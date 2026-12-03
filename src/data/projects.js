@@ -152,7 +152,7 @@ export const allProjects = [
   {
     name: '照片信使',
     description: 'iPhone 应用，经局域网或数据线把授权照片临时交给电脑上的 AI，不走云端',
-    stats: '已上架 App Store（国区暂不可下）',
+    stats: '已上架 App Store（含国区）· MIT 开源',
     sticker: 'photo-courier',
     featured: true,
     group: '工具与应用',
