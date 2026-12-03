@@ -1,29 +1,39 @@
-const SITE = 'https://wangyufeng.org';
 const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
 const DISCOVERY_LINKS = [
   '</llms.txt>; rel="describedby"; type="text/markdown"',
   '</sitemap.xml>; rel="sitemap"; type="application/xml"',
   '</.well-known/api-catalog>; rel="api-catalog"',
 ];
-const API_CATALOG = JSON.stringify({
-  linkset: [
-    {
-      anchor: `${SITE}/`,
-      'service-doc': [{ href: `${SITE}/llms.txt`, type: 'text/markdown' }],
-      describedby: [{ href: `${SITE}/llms.txt`, type: 'text/markdown' }],
-      item: [
-        { href: `${SITE}/projects.json`, type: 'application/json' },
-        { href: `${SITE}/posts.json`, type: 'application/json' },
-        { href: `${SITE}/sitemap.xml`, type: 'application/xml' },
-        { href: `${SITE}/storage-trend/latest.json`, type: 'application/json' },
-        { href: `${SITE}/outer-wilds-clues/graph.json`, type: 'application/json' },
-        { href: `${SITE}/stellaris/catalog.json`, type: 'application/json' },
-      ],
-    },
-  ],
-}, null, 2);
 
 const STATIC_EXT_RE = /\.(?:js|mjs|css|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|eot|wasm|gz|br|zst|mp4|webm|mp3|ogg|pdf|json|xml|txt|md|map|bin|glb)$/i;
+
+function apiCatalogForOrigin(origin) {
+  const isBlog = origin === 'https://wangyufeng.org';
+  const items = isBlog
+    ? [
+        { href: `${origin}/projects.json`, type: 'application/json' },
+        { href: `${origin}/posts.json`, type: 'application/json' },
+        { href: `${origin}/sitemap.xml`, type: 'application/xml' },
+        { href: `${origin}/storage-trend/latest.json`, type: 'application/json' },
+        { href: `${origin}/outer-wilds-clues/graph.json`, type: 'application/json' },
+        { href: `${origin}/stellaris/catalog.json`, type: 'application/json' },
+      ]
+    : [{ href: `${origin}/sitemap.xml`, type: 'application/xml' }];
+  return JSON.stringify(
+    {
+      linkset: [
+        {
+          anchor: `${origin}/`,
+          'service-doc': [{ href: `${origin}/llms.txt`, type: 'text/markdown' }],
+          describedby: [{ href: `${origin}/llms.txt`, type: 'text/markdown' }],
+          item: items,
+        },
+      ],
+    },
+    null,
+    2
+  );
+}
 
 export function wantsMarkdown(acceptHeader) {
   const a = (acceptHeader || '').toLowerCase();
@@ -32,7 +42,11 @@ export function wantsMarkdown(acceptHeader) {
   return a.indexOf('text/markdown') < a.indexOf('text/html');
 }
 
-export function markdownTargetForPath(pathname) {
+export function markdownTargetForPath(pathname, hostname = 'wangyufeng.org') {
+  if (hostname === 'retirement.wangyufeng.org') {
+    if (pathname === '/' || pathname === '/index.html') return { mdPath: '/llms.txt', canonical: '/' };
+    return null;
+  }
   if (pathname === '/' || pathname === '/index.html') return { mdPath: '/index.md', canonical: '/' };
   const postMatch = pathname.match(/^\/posts\/([A-Za-z0-9._-]+?)(?:\.html|\/?)$/);
   if (postMatch) return { mdPath: `/posts/${postMatch[1]}.md`, canonical: `/posts/${postMatch[1]}.html` };
@@ -65,9 +79,10 @@ export default {
 
     const url = new URL(request.url);
     const path = url.pathname;
+    const origin = `https://${url.hostname}`;
 
     if (path === '/.well-known/api-catalog') {
-      return new Response(request.method === 'HEAD' ? null : API_CATALOG, {
+      return new Response(request.method === 'HEAD' ? null : apiCatalogForOrigin(origin), {
         status: 200,
         headers: {
           'Content-Type': 'application/linkset+json; charset=utf-8',
@@ -76,6 +91,19 @@ export default {
           'X-Content-Type-Options': 'nosniff',
         },
       });
+    }
+
+    if (path === '/robots.txt' && url.hostname === 'retirement.wangyufeng.org') {
+      const upstream = await fetch(request);
+      if (!upstream.ok) return upstream;
+      let txt = await upstream.text();
+      if (!/Content-Signal:/i.test(txt)) {
+        txt = txt.replace(/User-agent:\s*\*\r?\n/i, (m) => `${m}Content-Signal: ${CONTENT_SIGNAL}\n`);
+      }
+      const headers = new Headers(upstream.headers);
+      headers.set('Content-Type', 'text/plain; charset=utf-8');
+      headers.set('Content-Signal', CONTENT_SIGNAL);
+      return new Response(request.method === 'HEAD' ? null : txt, { status: 200, headers });
     }
 
     if (
@@ -88,7 +116,7 @@ export default {
       return fetch(request);
     }
 
-    const mdTarget = markdownTargetForPath(path);
+    const mdTarget = markdownTargetForPath(path, url.hostname);
     if (mdTarget && wantsMarkdown(request.headers.get('Accept'))) {
       const mdUrl = new URL(mdTarget.mdPath, url.origin);
       const mdRes = await fetch(new Request(mdUrl.toString(), { method: request.method }), {
@@ -101,7 +129,7 @@ export default {
           'Cache-Control': 'public, max-age=600, s-maxage=3600',
           'Content-Signal': CONTENT_SIGNAL,
           Vary: 'Accept',
-          Link: [`<${SITE}${mdTarget.canonical}>; rel="canonical"`, ...DISCOVERY_LINKS].join(', '),
+          Link: [`<${origin}${mdTarget.canonical}>; rel="canonical"`, ...DISCOVERY_LINKS].join(', '),
           'X-Robots-Tag': 'noindex',
           'X-Content-Type-Options': 'nosniff',
         });

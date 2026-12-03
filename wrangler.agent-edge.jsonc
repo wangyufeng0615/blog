@@ -8,6 +8,10 @@
     {
       "pattern": "wangyufeng.org/*",
       "zone_name": "wangyufeng.org"
+    },
+    {
+      "pattern": "retirement.wangyufeng.org/*",
+      "zone_name": "wangyufeng.org"
     }
   ],
   "observability": {
