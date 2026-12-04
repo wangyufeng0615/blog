@@ -19,11 +19,7 @@
       "/stellaris/index.html",
       "/outer-wilds-clues/",
       "/outer-wilds-clues/index.html",
-      "/.well-known/*",
-      "/api/*",
-      "/cdn-cgi/*",
-      "/home",
-      "/home/*"
+      "/.well-known/*"
     ]
   },
   "routes": [

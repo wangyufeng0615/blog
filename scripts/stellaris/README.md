@@ -15,7 +15,7 @@ npm run build
 npm run check:output
 ```
 
-`release.json` 记录快照内文件的 SHA-256；不代表已部署。GitHub Pages workflow 成功且线上检查后才算发布。
+`release.json` 记录快照内文件的 SHA-256；不代表已部署。部署 workflow 成功且线上检查后才算发布。
 不要把原始提取日期（2026-10-12）改成页面发布日期，也不要把此版本描述为游戏最新版本。
 `overview.md` 是机器读取概览，不能改为文章根目录 `index.md`，否则博客会优先将其当作 Markdown 文章而跳过交互页面。
 

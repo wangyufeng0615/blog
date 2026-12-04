@@ -43,16 +43,6 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    // Pass through dynamic / protected / Cloudflare internal routes untouched
-    if (
-      path.startsWith('/api/') ||
-      path.startsWith('/cdn-cgi/') ||
-      path === '/home' ||
-      path.startsWith('/home/')
-    ) {
-      return fetch(request);
-    }
-
     if (path === '/.well-known/api-catalog' && (request.method === 'GET' || request.method === 'HEAD')) {
       return new Response(request.method === 'HEAD' ? null : API_CATALOG, {
         status: 200,

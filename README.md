@@ -89,7 +89,7 @@ npm run preview
 2. 用 `npm run preview` 打开首页、修改过的文章和移动端视口。
 3. 检查文章资源、返回按钮、`projects.json`、`posts.json`、`llms.txt` 与 sitemap。
 4. 自定义 HTML 页面额外检查窄屏、44px 触控目标和横向溢出。
-5. 仅当 Pages workflow 成功并复核线上 URL 后，才把本地构建描述为已发布。
+5. 仅当部署 workflow 成功并复核线上 URL 后，才把本地构建描述为已发布。
 
 ## 发布流程
 
@@ -97,9 +97,9 @@ npm run preview
 
 1. 安装博客和 `ball-moving` 依赖。
 2. 构建博客与内置应用。
-3. 上传单一 GitHub Pages artifact 并部署。
+3. 用 Wrangler 发布到 Cloudflare Workers（`wrangler.blog.jsonc`，需要仓库密钥 `CLOUDFLARE_API_TOKEN`）。
 
-工作流会产生外部发布；本地构建成功不等于 Pages 已更新。Deploy Key、API
+工作流会产生外部发布；本地构建成功不等于线上已更新。Deploy Key、API
 Token、证书、私钥、环境文件和服务端配置不得进入文章、日志样例或 Git。
 
 ## 代码结构

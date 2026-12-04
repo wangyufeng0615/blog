@@ -1,5 +1,10 @@
 # GitHub Pages performance and security
 
+> 2026-12-04: superseded. The blog is now served by the Cloudflare Worker
+> `wangyufeng-blog` (`wrangler.blog.jsonc`); GitHub Pages is disabled and the
+> apex/www DNS records no longer point at `wangyufeng0615.github.io`. Kept as a
+> historical record.
+
 The origin remains GitHub Pages. Cloudflare rules are recorded separately in
 `cloudflare/blog-rules.json`; a committed configuration is not proof that it is
 active in the account.
