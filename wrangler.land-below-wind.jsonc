@@ -4,6 +4,12 @@
   "main": "./cloudflare/land-below-wind-router.js",
   "compatibility_date": "2026-08-04",
   "workers_dev": false,
+  "services": [
+    {
+      "binding": "BLOG",
+      "service": "wangyufeng-blog"
+    }
+  ],
   "routes": [
     {
       "pattern": "wangyufeng.org/land-below-the-wind/*",

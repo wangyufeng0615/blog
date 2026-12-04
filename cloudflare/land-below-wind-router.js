@@ -117,15 +117,18 @@ export async function fetchUpstreamHtml(request, ctx, cache = typeof caches !== 
 }
 
 export default {
-  async fetch(request, _env, ctx) {
+  async fetch(request, env, ctx) {
     const redirectResponse = languageRedirect(request);
     if (redirectResponse) return redirectResponse;
 
+    // The blog itself is the Worker `wangyufeng-blog`; the zone has no origin
+    // server, so pages are fetched through the service binding.
+    const blog = (input) => env.BLOG.fetch(input);
     const pathname = new URL(request.url).pathname;
     if (pathname === "/land-below-the-wind/" || pathname === "/land-below-the-wind/en/") {
-      const response = await fetchUpstreamHtml(request, ctx);
+      const response = await fetchUpstreamHtml(request, ctx, undefined, blog);
       return addLanguageHeaders(response, pathname === "/land-below-the-wind/" ? "zh-CN" : "en");
     }
-    return fetch(request);
+    return blog(request);
   },
 };

@@ -57,3 +57,6 @@ jobs:
 
       - name: Deploy to Cloudflare Workers
         run: npx --yes wrangler@4.166.0 deploy --config wrangler.blog.jsonc
+
+      - name: Deploy land-below-the-wind language router
+        run: npx --yes wrangler@4.166.0 deploy --config wrangler.land-below-wind.jsonc
