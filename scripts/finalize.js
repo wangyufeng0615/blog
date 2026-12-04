@@ -153,7 +153,7 @@ for (const file of walk(dist)) {
   for (const [property, value] of [['og:title', title], ['og:description', description], ['og:url', origin + url], ['og:type', post ? 'article' : 'website'], ['og:image', origin + '/avatar.jpg']]) {
     if (!find(head, node => node.tagName === 'meta' && attr(node, 'property') === property)) append(head, `<meta property="${property}" content="${escapeHtml(value)}">`);
   }
-  // Explicit referrer policy also protects direct GitHub Pages visits.
+  // Explicit referrer policy keeps working even without the edge header rule.
   if (!find(head, node => node.tagName === 'meta' && attr(node, 'name') === 'referrer')) append(head, '<meta name="referrer" content="strict-origin-when-cross-origin">');
   if (!find(head, node => node.tagName === 'link' && attr(node, 'rel')?.split(/\s+/).includes('icon'))) append(head, '<link rel="icon" href="/avatar.jpg" type="image/jpeg">');
   if (relative === 'storage-radar/index.html') splitRadar(document, file);

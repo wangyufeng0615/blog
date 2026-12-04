@@ -911,7 +911,7 @@ Sitemap: https://wangyufeng.org/sitemap.xml
 }
 
 // Markdown posts moved from /posts/<slug>/ to /posts/<slug>.html on 2026-04-25.
-// GitHub Pages has no server redirects, so each old address gets a static page
+// The site is deployed as static assets, so each old address gets a static page
 // that points search engines (canonical) and visitors (refresh) to the new one.
 function generateLegacyPostRedirects(posts) {
   let count = 0;

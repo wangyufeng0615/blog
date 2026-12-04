@@ -1,31 +1,5 @@
 {
   "zone_name": "wangyufeng.org",
-  "http_request_cache_settings": [
-    {
-      "ref": "blog_public_documents",
-      "description": "Blog: cache public static documents from GitHub Pages",
-      "expression": "(http.host eq \"wangyufeng.org\" and http.request.method in {\"GET\" \"HEAD\"} and http.cookie eq \"\" and not any(http.request.headers[\"authorization\"][*] ne \"\") and not starts_with(http.request.uri.path, \"/api/\") and not starts_with(http.request.uri.path, \"/cdn-cgi/\") and http.request.uri.path ne \"/land-below-the-wind/\" and not http.request.uri.query contains \"lang=\" and (ends_with(http.request.uri.path, \"/\") or ends_with(http.request.uri.path, \".html\") or ends_with(http.request.uri.path, \".json\") or ends_with(http.request.uri.path, \".txt\") or ends_with(http.request.uri.path, \".xml\")))",
-      "action": "set_cache_settings",
-      "action_parameters": {
-        "cache": true,
-        "edge_ttl": {
-          "mode": "respect_origin"
-        },
-        "browser_ttl": {
-          "mode": "respect_origin"
-        }
-      }
-    },
-    {
-      "ref": "blog_private_and_language_bypass",
-      "description": "Blog: bypass cookies, authorization, API and language negotiation",
-      "expression": "(http.host eq \"wangyufeng.org\" and (http.cookie ne \"\" or any(http.request.headers[\"authorization\"][*] ne \"\") or starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/cdn-cgi/\") or http.request.uri.path eq \"/land-below-the-wind/\" or http.request.uri.query contains \"lang=\"))",
-      "action": "set_cache_settings",
-      "action_parameters": {
-        "cache": false
-      }
-    }
-  ],
   "http_response_headers_transform": [
     {
       "ref": "blog_security_headers",

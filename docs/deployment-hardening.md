@@ -75,8 +75,11 @@ or change a zone-wide TLS policy simply to toggle the GitHub setting.
 
 ## Applied rules, 2026-10-14
 
-- Public document cache: `86ff541e0d674efe9838d570c4851e46`.
-- Cookie/Authorization/language bypass: `7129a894f56f4df194eabfa4f3b8c023`.
+- Public document cache: `86ff541e0d674efe9838d570c4851e46` (deleted 2026-12-04).
+- Cookie/Authorization/language bypass: `7129a894f56f4df194eabfa4f3b8c023` (deleted 2026-12-04).
+
+Both cache rules were removed on 2026-12-04: the Worker runs before the zone
+cache, so Cache Rules no longer affect blog responses.
 - Response security headers: `78a1e84e346c4ef8b041e5963daaf8e9`.
 - Language Worker version: `540f462c-add8-4eed-ae8a-29a163618b9b`.
 
