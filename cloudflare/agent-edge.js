@@ -16,7 +16,7 @@ function apiCatalogForOrigin(origin) {
         { href: `${origin}/sitemap.xml`, type: 'application/xml' },
         { href: `${origin}/storage-trend/latest.json`, type: 'application/json' },
         { href: `${origin}/outer-wilds-clues/graph.json`, type: 'application/json' },
-        { href: `${origin}/stellaris/catalog.json`, type: 'application/json' },
+        { href: 'https://stellaris.wangyufeng.org/catalog.json', type: 'application/json' },
       ]
     : [{ href: `${origin}/sitemap.xml`, type: 'application/xml' }];
   return JSON.stringify(
@@ -52,9 +52,6 @@ export function markdownTargetForPath(pathname, hostname = 'wangyufeng.org') {
   if (postMatch) return { mdPath: `/posts/${postMatch[1]}.md`, canonical: `/posts/${postMatch[1]}.html` };
   if (pathname === '/storage-trend/' || pathname === '/storage-trend/index.html') {
     return { mdPath: '/storage-trend/index.md', canonical: '/storage-trend/' };
-  }
-  if (pathname === '/stellaris/' || pathname === '/stellaris/index.html') {
-    return { mdPath: '/stellaris/llms.txt', canonical: '/stellaris/' };
   }
   if (pathname === '/outer-wilds-clues/' || pathname === '/outer-wilds-clues/index.html') {
     return { mdPath: '/outer-wilds-clues/llms.txt', canonical: '/outer-wilds-clues/' };
