@@ -836,8 +836,8 @@ The homepage is the best human-readable overview. For automated reading, prefer 
 - [Outer Wilds clue map llms.txt / 星际拓荒通关线索图](${SITE_URL}/outer-wilds-clues/llms.txt): Bilingual text version of the Outer Wilds clue dependency map (English page: ${SITE_URL}/outer-wilds-clues/en/).
 - [Outer Wilds clue graph JSON](${SITE_URL}/outer-wilds-clues/graph.json): Nodes, prerequisites and official English/Chinese game text for the Outer Wilds clue map.
 
-- [Stellaris text archive / 群星文库](${SITE_URL}/stellaris/llms.txt): Complete 4.5.2 official English/Chinese text corpus, scope and lookup guide.
-- [Stellaris JSON catalog](${SITE_URL}/stellaris/catalog.json): Every source group, lossless Markdown/JSON exports and exact namespace:key lookup shards.
+- [Stellaris text wiki / 群星文本百科](https://stellaris.wangyufeng.org/llms.txt): Complete 4.5.2 official English/Chinese text corpus, scope and lookup guide.
+- [Stellaris JSON catalog](https://stellaris.wangyufeng.org/catalog.json): Every source group, lossless Markdown/JSON exports and exact namespace:key lookup shards.
 - [Paradox mod lore wiki llms.txt / P 社 Mod 百科](https://lore.wangyufeng.org/llms.txt): Multilingual encyclopedia of EU5, EU4, CK3, and Victoria 3 mods, with Markdown negotiation and data endpoints.
 
 ## Featured works
@@ -887,7 +887,7 @@ ${writingEntries.slice(0, 30).map((post) => `- [${post.title}](${post.url}): ${p
           { href: `${SITE_URL}/sitemap.xml`, type: 'application/xml' },
           { href: `${SITE_URL}/storage-trend/latest.json`, type: 'application/json' },
           { href: `${SITE_URL}/outer-wilds-clues/graph.json`, type: 'application/json' },
-          { href: `${SITE_URL}/stellaris/catalog.json`, type: 'application/json' },
+          { href: 'https://stellaris.wangyufeng.org/catalog.json', type: 'application/json' },
         ],
       },
     ],

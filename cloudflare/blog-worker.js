@@ -20,7 +20,7 @@ const API_CATALOG = JSON.stringify(
           { href: `${SITE}/sitemap.xml`, type: 'application/xml' },
           { href: `${SITE}/storage-trend/latest.json`, type: 'application/json' },
           { href: `${SITE}/outer-wilds-clues/graph.json`, type: 'application/json' },
-          { href: `${SITE}/stellaris/catalog.json`, type: 'application/json' },
+          { href: 'https://stellaris.wangyufeng.org/catalog.json', type: 'application/json' },
         ],
       },
     ],
@@ -28,6 +28,28 @@ const API_CATALOG = JSON.stringify(
   null,
   2
 );
+
+const STELLARIS = 'https://stellaris.wangyufeng.org';
+
+// The Stellaris text archive moved to its own subdomain on 2026-12-05.
+function stellarisTarget(url) {
+  const rest = url.pathname.slice('/stellaris'.length) || '/';
+  if (rest === '/' || rest === '/index.html') {
+    const p = url.searchParams;
+    const entry = p.get('entry');
+    if (entry) {
+      const i = entry.indexOf(':');
+      const ns = i > 0 ? entry.slice(0, i) : 'gameplay';
+      const key = encodeURIComponent(i > 0 ? entry.slice(i + 1) : entry);
+      return `${STELLARIS}/wiki/${ns === 'gameplay' ? key : `${ns}:${key}`}`;
+    }
+    if (p.get('q')) return `${STELLARIS}/search?q=${encodeURIComponent(p.get('q'))}`;
+    if (p.get('source')) return `${STELLARIS}/source/${p.get('source').split('/').map(encodeURIComponent).join('/')}`;
+    return `${STELLARIS}/`;
+  }
+  if (rest === '/catalog.html') return `${STELLARIS}/categories`;
+  return STELLARIS + rest;
+}
 
 function appendVary(headers, token) {
   const cur = headers.get('Vary');
@@ -42,6 +64,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    if (path === '/stellaris' || path.startsWith('/stellaris/')) {
+      return Response.redirect(stellarisTarget(url), 301);
+    }
 
     if (path === '/.well-known/api-catalog' && (request.method === 'GET' || request.method === 'HEAD')) {
       return new Response(request.method === 'HEAD' ? null : API_CATALOG, {

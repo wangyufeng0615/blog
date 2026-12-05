@@ -15,8 +15,8 @@
       "/posts/*",
       "/storage-trend/",
       "/storage-trend/index.html",
-      "/stellaris/",
-      "/stellaris/index.html",
+      "/stellaris",
+      "/stellaris/*",
       "/outer-wilds-clues/",
       "/outer-wilds-clues/index.html",
       "/.well-known/*"

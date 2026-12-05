@@ -3,10 +3,10 @@ export const workGroups = ['互动与游戏', 'P 社模组', '工具与应用'];
 
 export const allProjects = [
   {
-    name: '群星 · 星海文库',
-    description: '群星 4.5.2 全部 15 万条官方中英文案检索，保留出处，支持 AI 直读',
+    name: '群星文本百科',
+    description: '群星 4.5.2 全部 15 万条官方中英文本做成的 wiki：按事件分节、引用互链、秒级搜索',
     sticker: 'outerwilds',
-    url: 'https://wangyufeng.org/stellaris/',
+    url: 'https://stellaris.wangyufeng.org/',
     type: 'Game text archive',
     year: '2026',
     tags: ['Stellaris', 'Game', 'Text', 'Bilingual'],
