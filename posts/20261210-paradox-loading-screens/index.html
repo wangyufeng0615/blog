@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>更多加载画作：CK3 与维多利亚 3 原创 4K 油画集</title>
+<meta name="description" content="为《十字军之王 3》与《维多利亚 3》创作的六幅 4K 原创加载油画，避开两款游戏全部 41 幅官方题材，支持全屏放大鉴赏笔触与原图下载。">
+<meta property="og:title" content="更多加载画作：CK3 与维多利亚 3 原创 4K 油画集">
+<meta property="og:description" content="为《十字军之王 3》与《维多利亚 3》创作的六幅 4K 原创加载油画，支持全屏放大鉴赏笔触与原图下载。">
+<meta property="og:image" content="https://wangyufeng.org/paradox-loading-screens/images/og.webp">
+<style>
+:root {
+  --bg: #faf9f7;
+  --paper: #ffffff;
+  --fg: #3d3d3d;
+  --ink: #242320;
+  --muted: #6e6a63;
+  --subtle: #969086;
+  --line: #e6e2db;
+  --line-strong: #d4cec4;
+  --accent: #5c7a6f;
+  --accent-dark: #4a6359;
+  --accent-soft: rgba(92, 122, 111, 0.1);
+  --shadow-frame: 0 22px 54px rgba(42, 34, 22, 0.085), 0 4px 12px rgba(42, 34, 22, 0.045);
+  --shadow-frame-hover: 0 28px 66px rgba(42, 34, 22, 0.13), 0 6px 16px rgba(42, 34, 22, 0.06);
+  --stage: #151412;
+  --stage-fg: #f2efe9;
+  --stage-muted: #a6a096;
+  --stage-line: rgba(255, 255, 255, 0.14);
+  --stage-surface: rgba(255, 255, 255, 0.09);
+  --stage-surface-hover: rgba(255, 255, 255, 0.16);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.lightbox-open {
+  overflow: hidden;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+[hidden] {
+  display: none !important;
+}
+
+.gallery-page {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: clamp(44px, 6.5vh, 84px) clamp(16px, 3.6vw, 56px) clamp(96px, 11vh, 132px);
+}
+
+/* 顶部策展页眉 */
+.mast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 36px;
+  flex-wrap: wrap;
+  padding-bottom: clamp(24px, 3.2vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.mast-copy {
+  max-width: 640px;
+}
+.mast h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(28px, 1.35rem + 1.9vw, 44px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+.mast p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: clamp(15px, 0.9rem + 0.25vw, 17px);
+  line-height: 1.65;
+}
+
+.mast-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.filter-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.filter-btn:hover {
+  color: var(--ink);
+}
+.filter-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #faf9f7;
+}
+.btn-theater {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.btn-theater:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  transform: translateY(-1px);
+}
+.filter-btn:focus-visible,
+.btn-theater:focus-visible,
+.frame-trigger:focus-visible,
+.lb-btn:focus-visible,
+.lb-nav:focus-visible,
+.lb-thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 展厅章节 */
+.chapter {
+  margin-top: clamp(44px, 6vw, 76px);
+}
+.chapter + .chapter {
+  margin-top: clamp(72px, 9.5vw, 124px);
+}
+.chapter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(20px, 2.6vw, 32px);
+}
+.chapter-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(20px, 1rem + 0.7vw, 26px);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.chapter-span {
+  color: var(--subtle);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+/* 1 + 2 美术馆陈列节奏 */
+.exhibit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px) clamp(20px, 2.5vw, 36px);
+}
+.artwork {
+  margin: 0;
+}
+.artwork.lead {
+  grid-column: 1 / -1;
+}
+
+/* 装裱画框：纯粹留白衬纸，绝不覆盖画作本身 */
+.frame-trigger {
+  display: block;
+  width: 100%;
+  padding: clamp(6px, 0.72vw, 12px);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: var(--shadow-frame);
+  cursor: zoom-in;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+.artwork.lead .frame-trigger {
+  padding: clamp(8px, 0.9vw, 15px);
+}
+@media (hover: hover) {
+  .frame-trigger:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-frame-hover);
+    border-color: var(--line-strong);
+  }
+  .frame-trigger:hover .canvas-img {
+    transform: scale(1.012);
+  }
+}
+.canvas-mat {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #22201d;
+  border-radius: 1px;
+}
+.canvas-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 展墙铭牌 */
+.placard {
+  margin-top: clamp(12px, 1.4vw, 18px);
+  padding: 0 2px;
+}
+.placard-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.placard h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(16px, 0.92rem + 0.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.artwork.lead .placard h3 {
+  font-size: clamp(18px, 0.96rem + 0.45vw, 22px);
+}
+.placard-year {
+  flex: none;
+  color: var(--subtle);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.placard p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: clamp(14px, 0.85rem + 0.15vw, 15px);
+  line-height: 1.6;
+  max-width: 58ch;
+}
+
+/* 展厅尾记 */
+.colophon {
+  margin-top: clamp(72px, 10vw, 120px);
+  padding-top: clamp(28px, 3.6vw, 40px);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.colophon p {
+  margin: 0 0 10px;
+}
+.colophon p:last-child {
+  margin-bottom: 0;
+}
+.colophon-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.colophon-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 全屏沉浸观画灯箱 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--stage);
+  color: var(--stage-fg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  outline: none;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+}
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.22s ease, visibility 0s linear 0s;
+}
+.lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) clamp(14px, 2.4vw, 28px) 10px;
+}
+.lb-status {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.lb-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--stage-muted);
+  letter-spacing: 0.06em;
+}
+.lb-series {
+  font-size: 14px;
+  color: var(--stage-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--stage-line);
+  border-radius: 999px;
+  background: var(--stage-surface);
+  color: var(--stage-fg);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.lb-btn:hover {
+  background: var(--stage-surface-hover);
+  color: #fff;
+  text-decoration: none;
+}
+.lb-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.lb-stage {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px clamp(12px, 5vw, 72px);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lb-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.lb-viewport.zoomed {
+  cursor: zoom-out;
+}
+.lb-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+  transform-origin: center center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+.lb-viewport.panning .lb-img {
+  transition: none;
+}
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--stage-line);
+  border-radius: 50%;
+  background: rgba(21, 20, 18, 0.58);
+  color: var(--stage-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.16s ease, transform 0.16s ease;
+  z-index: 2;
+}
+.lb-nav:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.lb-prev { left: clamp(10px, 1.8vw, 24px); }
+.lb-next { right: clamp(10px, 1.8vw, 24px); }
+
+/* 底部信息区：右端主动为站点浮动返回按钮预留安全空间 */
+.lb-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: 12px clamp(168px, 16vw, 210px) max(16px, env(safe-area-inset-bottom)) clamp(14px, 2.4vw, 28px);
+}
+.lb-meta {
+  min-width: 0;
+}
+.lb-meta h2 {
+  margin: 0;
+  font-size: clamp(16px, 0.9rem + 0.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--stage-fg);
+}
+.lb-meta p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--stage-muted);
+  line-height: 1.5;
+}
+.lb-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.lb-thumb {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #262421;
+  opacity: 0.48;
+  transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.lb-thumb:hover {
+  opacity: 0.85;
+}
+.lb-thumb[aria-current="true"] {
+  opacity: 1;
+  border-color: #faf9f7;
+  transform: translateY(-1px);
+}
+.lb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .exhibit-grid {
+    grid-template-columns: 1fr;
+  }
+  .colophon {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lb-thumbs {
+    display: none;
+  }
+  .lb-bottom {
+    padding: 12px clamp(16px, 4vw, 24px) max(64px, calc(env(safe-area-inset-bottom) + 56px));
+  }
+}
+
+@media (max-width: 560px) {
+  .mast {
+    gap: 18px;
+  }
+  .mast-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .filters {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .filter-btn {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .btn-theater {
+    width: 100%;
+    justify-content: center;
+  }
+  .lb-stage {
+    padding: 4px 10px 60px;
+  }
+  .lb-nav {
+    top: auto;
+    bottom: 6px;
+    transform: none;
+    width: 44px;
+    height: 44px;
+    background: var(--stage-surface);
+  }
+  .lb-prev { left: calc(50% - 54px); }
+  .lb-next { right: calc(50% - 54px); }
+  .lb-btn .lb-btn-text {
+    display: none;
+  }
+  .lb-btn {
+    padding: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="gallery-page">
+  <header class="mast">
+    <div class="mast-copy">
+      <h1>更多加载画作</h1>
+      <p>为《十字军之王 3》与《维多利亚 3》画的六幅 4K 原创加载油画。</p>
+    </div>
+    <div class="mast-controls">
+      <div class="filters" role="group" aria-label="按游戏筛选">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" type="button" data-filter="ck3" aria-pressed="false">十字军之王 3</button>
+        <button class="filter-btn" type="button" data-filter="v3" aria-pressed="false">维多利亚 3</button>
+      </div>
+      <button class="btn-theater" type="button" id="open-theater">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <span>全屏欣赏</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="chapter" data-series="ck3" aria-labelledby="ch-ck3">
+    <div class="chapter-head">
+      <h2 id="ch-ck3">十字军之王 3</h2>
+      <span class="chapter-span">1160 · 1195</span>
+    </div>
+    <div class="exhibit-grid">
+      <figure class="artwork lead">
+        <button class="frame-trigger" type="button" data-index="0" aria-label="全屏查看：雪暮石阶：封臣效忠礼">
+          <div class="canvas-mat">
+            <img class="canvas-img" src="images/ck3-feudal-homage.webp" width="1920" height="1080" loading="eager" alt="雪暮石阶：封臣效忠礼，暮雪石阶上身披锁甲的年迈封臣向年轻领主屈膝执手行效忠礼">
+          </div>
+        </button>
+        <figcaption class="placard">
+          <div class="placard-top">
+            <h3>雪暮石阶：封臣效忠礼</h3>
+            <span class="placard-year">约 1170</span>
+          </div>
+          <p>暮雪纷飞的城堡拱门石阶上，身披锁甲的年迈封臣向年轻领主屈膝执手，一旁修士展开红蜡火漆宪章。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="artwork">
+        <button class="frame-trigger" type="button" data-index="1" aria-label="全屏查看：威尼斯晨雾水门：金匣密约">
+          <div class="canvas-mat">
+            <img class="canvas-img" src="images/ck3-venice-watergate.webp" width="1920" height="1080" loading="eager" alt="威尼斯晨雾水门：金匣密约，提灯照亮的威尼斯石拱水门下红袍贵族与兜帽来客密交锦盒">
+          </div>
+        </button>
+        <figcaption class="placard">
+          <div class="placard-top">
+            <h3>威尼斯晨雾水门：金匣密约</h3>
+            <span class="placard-year">约 1195</span>
+          </div>
+          <p>晨雾漫过运河与钟楼剪影，提灯微光下，红袍威尼斯贵族在石拱水门向兜帽来客敞开锦盒密件。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="artwork">
+        <button class="frame-trigger" type="button" data-index="2" aria-label="全屏查看：修道院秘档缮写室：伪造宣称">
+          <div class="canvas-mat">
+            <img class="canvas-img" src="images/ck3-abbey-scriptorium.webp" width="1920" height="1080" loading="eager" alt="修道院秘档缮写室：伪造宣称，深夜烛火下的修道院木案前领主与修士伪造羊皮地图与印章">
+          </div>
+        </button>
+        <figcaption class="placard">
+          <div class="placard-top">
+            <h3>修道院秘档缮写室：伪造宣称</h3>
+            <span class="placard-year">约 1160</span>
+          </div>
+          <p>烛火摇曳的修道院石室木案前，毛领领主与两位修士伏案对照羊皮地图与印章，案头灰猫静坐见证。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" data-series="v3" aria-labelledby="ch-v3">
+    <div class="chapter-head">
+      <h2 id="ch-v3">维多利亚 3</h2>
+      <span class="chapter-span">1869 · 1885</span>
+    </div>
+    <div class="exhibit-grid">
+      <figure class="artwork lead">
+        <button class="frame-trigger" type="button" data-index="3" aria-label="全屏查看：沙海通航：1869 年苏伊士运河首航">
+          <div class="canvas-mat">
+            <img class="canvas-img" src="images/v3-suez-canal-1869.webp" width="1920" height="1080" loading="eager" alt="沙海通航：1869 年苏伊士运河首航，满挂彩旗的明轮蒸汽船穿行沙漠运河，堤岸工程师围案验图">
+          </div>
+        </button>
+        <figcaption class="placard">
+          <div class="placard-top">
+            <h3>沙海通航：1869 年苏伊士运河首航</h3>
+            <span class="placard-year">1869</span>
+          </div>
+          <p>沙海尽头劈开一线碧水，满挂彩旗的明轮蒸汽船拖着金色浓烟穿行运河，堤岸铁轨旁工程师正伏案验图。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="artwork">
+        <button class="frame-trigger" type="button" data-index="4" aria-label="全屏查看：铁穹晨光：1885 年欧洲中央火车总站">
+          <div class="canvas-mat">
+            <img class="canvas-img" src="images/v3-railway-terminus-1885.webp" width="1920" height="1080" loading="eager" alt="铁穹晨光：1885 年欧洲中央火车总站，晨光穿透锻铁玻璃穹顶，蒸汽机车驶入站台">
+          </div>
+        </button>
+        <figcaption class="placard">
+          <div class="placard-top">
+            <h3>铁穹晨光：1885 年欧洲中央火车总站</h3>
+            <span class="placard-year">1885</span>
+          </div>
+          <p>晨光斜穿巨大的锻铁玻璃穹顶，黑金红涂装的蒸汽机车吞吐白雾进站，报童、旅人与高礼帽绅士擦肩而过。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="artwork">
+        <button class="frame-trigger" type="button" data-index="5" aria-label="全屏查看：熔炉之夜：1878 年巨型贝塞麦炼钢厂">
+          <div class="canvas-mat">
+            <img class="canvas-img" src="images/v3-bessemer-steelworks-1878.webp" width="1920" height="1080" loading="eager" alt="熔炉之夜：1878 年巨型贝塞麦炼钢厂，高耸砖拱厂房内巨型转炉倾泻炽烈钢水">
+          </div>
+        </button>
+        <figcaption class="placard">
+          <div class="placard-top">
+            <h3>熔炉之夜：1878 年巨型贝塞麦炼钢厂</h3>
+            <span class="placard-year">1878</span>
+          </div>
+          <p>高耸砖拱厂房内，巨型贝塞麦转炉倾泻炽白钢水与漫天火花，高台上的厂主俯瞰着熔池边作业的工人。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div>
+      <p>六幅画作均以 Midjourney V9 搭配跨题材官方油画参考创作，题材与构图全部原创，避开了两款游戏既有的 41 幅官方加载画面。点击任意画作可进入全屏暗室，查看 3840×2160 4K 笔触细节或保存原图。</p>
+      <p>成品已按游戏原生规范转为无 mipmap 的 4K DXT1 贴图，打包为《十字军之王 3》与《维多利亚 3》的「More Loading Screens」铁人兼容模组。</p>
+    </div>
+    <div class="colophon-links">
+      <a href="/eu5-art-test/">相关：《欧陆风云5》加载画面小实验 →</a>
+      <a href="/eu5-descriptions/">相关：《欧陆风云5》所有地块的描述模组 →</a>
+    </div>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="全屏画作预览" aria-hidden="true" tabindex="-1" inert>
+  <div class="lb-top">
+    <div class="lb-status">
+      <span class="lb-count" id="lb-count">1 / 6</span>
+      <span class="lb-series" id="lb-series"></span>
+    </div>
+    <div class="lb-actions">
+      <button class="lb-btn" type="button" id="lb-zoom" aria-pressed="false" aria-label="放大查看笔触细节">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+        <span class="lb-btn-text" id="lb-zoom-label">放大笔触</span>
+      </button>
+      <a class="lb-btn" id="lb-download" href="#" download aria-label="下载 4K 原图">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        <span class="lb-btn-text">4K 原图</span>
+      </a>
+      <button class="lb-btn" type="button" id="lb-close" aria-label="关闭全屏预览">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span class="lb-btn-text">关闭</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="lb-stage" id="lb-stage">
+    <button class="lb-nav lb-prev" type="button" id="lb-prev" aria-label="上一幅画作">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="lb-viewport" id="lb-viewport">
+      <img class="lb-img" id="lb-img" src="images/ck3-feudal-homage.webp" alt="">
+    </div>
+    <button class="lb-nav lb-next" type="button" id="lb-next" aria-label="下一幅画作">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <div class="lb-bottom">
+    <div class="lb-meta">
+      <h2 id="lb-title"></h2>
+      <p id="lb-desc"></p>
+    </div>
+    <div class="lb-thumbs" id="lb-thumbs" role="tablist" aria-label="切换画作"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const WORKS = [
+    {
+      series: '十字军之王 3',
+      title: '雪暮石阶：封臣效忠礼',
+      year: '约 1170',
+      desc: '暮雪纷飞的城堡拱门石阶上，身披锁甲的年迈封臣向年轻领主屈膝执手，一旁修士展开红蜡火漆宪章。',
+      display: 'images/ck3-feudal-homage.webp',
+      full: 'images/ck3-feudal-homage-4k.webp',
+      filename: 'ck3-feudal-homage-4k.webp',
+    },
+    {
+      series: '十字军之王 3',
+      title: '威尼斯晨雾水门：金匣密约',
+      year: '约 1195',
+      desc: '晨雾漫过运河与钟楼剪影，提灯微光下，红袍威尼斯贵族在石拱水门向兜帽来客敞开锦盒密件。',
+      display: 'images/ck3-venice-watergate.webp',
+      full: 'images/ck3-venice-watergate-4k.webp',
+      filename: 'ck3-venice-watergate-4k.webp',
+    },
+    {
+      series: '十字军之王 3',
+      title: '修道院秘档缮写室：伪造宣称',
+      year: '约 1160',
+      desc: '烛火摇曳的修道院石室木案前，毛领领主与两位修士伏案对照羊皮地图与印章，案头灰猫静坐见证。',
+      display: 'images/ck3-abbey-scriptorium.webp',
+      full: 'images/ck3-abbey-scriptorium-4k.webp',
+      filename: 'ck3-abbey-scriptorium-4k.webp',
+    },
+    {
+      series: '维多利亚 3',
+      title: '沙海通航：1869 年苏伊士运河首航',
+      year: '1869',
+      desc: '沙海尽头劈开一线碧水，满挂彩旗的明轮蒸汽船拖着金色浓烟穿行运河，堤岸铁轨旁工程师正伏案验图。',
+      display: 'images/v3-suez-canal-1869.webp',
+      full: 'images/v3-suez-canal-1869-4k.webp',
+      filename: 'v3-suez-canal-1869-4k.webp',
+    },
+    {
+      series: '维多利亚 3',
+      title: '铁穹晨光：1885 年欧洲中央火车总站',
+      year: '1885',
+      desc: '晨光斜穿巨大的锻铁玻璃穹顶，黑金红涂装的蒸汽机车吞吐白雾进站，报童、旅人与高礼帽绅士擦肩而过。',
+      display: 'images/v3-railway-terminus-1885.webp',
+      full: 'images/v3-railway-terminus-1885-4k.webp',
+      filename: 'v3-railway-terminus-1885-4k.webp',
+    },
+    {
+      series: '维多利亚 3',
+      title: '熔炉之夜：1878 年巨型贝塞麦炼钢厂',
+      year: '1878',
+      desc: '高耸砖拱厂房内，巨型贝塞麦转炉倾泻炽白钢水与漫天火花，高台上的厂主俯瞰着熔池边作业的工人。',
+      display: 'images/v3-bessemer-steelworks-1878.webp',
+      full: 'images/v3-bessemer-steelworks-1878-4k.webp',
+      filename: 'v3-bessemer-steelworks-1878-4k.webp',
+    },
+  ];
+
+  const filterBtns = [...document.querySelectorAll('.filter-btn')];
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const triggers = [...document.querySelectorAll('.frame-trigger')];
+  const openTheaterBtn = document.getElementById('open-theater');
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbViewport = document.getElementById('lb-viewport');
+  const lbCount = document.getElementById('lb-count');
+  const lbSeries = document.getElementById('lb-series');
+  const lbTitle = document.getElementById('lb-title');
+  const lbDesc = document.getElementById('lb-desc');
+  const lbDownload = document.getElementById('lb-download');
+  const lbZoom = document.getElementById('lb-zoom');
+  const lbZoomLabel = document.getElementById('lb-zoom-label');
+  const lbClose = document.getElementById('lb-close');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+  const lbThumbs = document.getElementById('lb-thumbs');
+
+  let current = 0;
+  let isOpen = false;
+  let zoomed = false;
+  let loadToken = 0;
+  let lastTrigger = null;
+  const loaded4k = new Set();
+
+  // 渲染灯箱底部 6 枚微缩预览条
+  const thumbBtns = WORKS.map((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lb-thumb';
+    btn.setAttribute('aria-label', `切换到第 ${idx + 1} 幅：${item.title}`);
+    const img = document.createElement('img');
+    img.src = item.display;
+    img.alt = '';
+    img.loading = 'lazy';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => show(idx));
+    lbThumbs.appendChild(btn);
+    return btn;
+  });
+
+  // 系列筛选
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filter;
+      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      chapters.forEach(ch => {
+        ch.hidden = target !== 'all' && ch.dataset.series !== target;
+      });
+    });
+  });
+
+  function setZoom(nextZoom, clientX, clientY) {
+    zoomed = nextZoom;
+    lbViewport.classList.toggle('zoomed', zoomed);
+    lbZoom.setAttribute('aria-pressed', String(zoomed));
+    lbZoomLabel.textContent = zoomed ? '适应屏幕' : '放大笔触';
+    if (!zoomed) {
+      lbViewport.classList.remove('panning');
+      lbImg.style.transform = '';
+      return;
+    }
+    applyPan(clientX, clientY);
+  }
+
+  function applyPan(clientX, clientY) {
+    if (!zoomed) return;
+    const rect = lbViewport.getBoundingClientRect();
+    const nx = clientX != null ? Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)) : 0.5;
+    const ny = clientY != null ? Math.min(1, Math.max(0, (clientY - rect.top) / rect.height)) : 0.5;
+    const scale = 2.15;
+    const tx = (0.5 - nx) * 56;
+    const ty = (0.5 - ny) * 56;
+    lbImg.style.transform = `scale(${scale}) translate3d(${tx}%, ${ty}%, 0)`;
+  }
+
+  function preload4k(idx) {
+    const item = WORKS[idx];
+    if (!item || loaded4k.has(item.full)) return;
+    const probe = new Image();
+    probe.src = item.full;
+    probe.onload = () => loaded4k.add(item.full);
+  }
+
+  function show(index) {
+    current = (index + WORKS.length) % WORKS.length;
+    const item = WORKS[current];
+    const token = ++loadToken;
+    setZoom(false);
+
+    lbCount.textContent = `${current + 1} / ${WORKS.length}`;
+    lbSeries.textContent = `${item.series} · ${item.year}`;
+    lbTitle.textContent = item.title;
+    lbDesc.textContent = item.desc;
+    lbDownload.href = item.full;
+    lbDownload.download = item.filename;
+    lbImg.alt = `${item.title}，${item.desc}`;
+
+    thumbBtns.forEach((btn, i) => {
+      if (i === current) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+
+    if (loaded4k.has(item.full)) {
+      lbImg.src = item.full;
+    } else {
+      lbImg.src = item.display;
+      const hi = new Image();
+      hi.src = item.full;
+      hi.onload = () => {
+        loaded4k.add(item.full);
+        if (token === loadToken && isOpen) {
+          lbImg.src = item.full;
+        }
+      };
+    }
+
+    preload4k((current + 1) % WORKS.length);
+  }
+
+  function open(index, triggerEl) {
+    lastTrigger = triggerEl || document.activeElement;
+    isOpen = true;
+    show(index);
+    lb.removeAttribute('inert');
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    lb.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    setZoom(false);
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    lb.setAttribute('inert', '');
+    document.body.classList.remove('lightbox-open');
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus({ preventScroll: true });
+    }
+  }
+
+  triggers.forEach(btn => {
+    btn.addEventListener('click', () => open(Number(btn.dataset.index), btn));
+  });
+
+  openTheaterBtn.addEventListener('click', () => {
+    const activeFilter = filterBtns.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.filter || 'all';
+    const startIdx = activeFilter === 'v3' ? 3 : 0;
+    open(startIdx, openTheaterBtn);
+  });
+
+  lbClose.addEventListener('click', close);
+  lbPrev.addEventListener('click', () => show(current - 1));
+  lbNext.addEventListener('click', () => show(current + 1));
+  lbZoom.addEventListener('click', () => setZoom(!zoomed));
+
+  lbViewport.addEventListener('click', event => {
+    if (event.target === lbImg || event.target === lbViewport) {
+      setZoom(!zoomed, event.clientX, event.clientY);
+    }
+  });
+
+  lbViewport.addEventListener('pointermove', event => {
+    if (!zoomed || event.pointerType === 'touch') return;
+    lbViewport.classList.add('panning');
+    applyPan(event.clientX, event.clientY);
+  });
+
+  // 触屏左右滑动切换 + 放大时拖拽平移
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lbViewport.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+
+  lbViewport.addEventListener('touchmove', event => {
+    if (!zoomed || event.touches.length !== 1) return;
+    lbViewport.classList.add('panning');
+    applyPan(event.touches[0].clientX, event.touches[0].clientY);
+  }, { passive: true });
+
+  lbViewport.addEventListener('touchend', event => {
+    if (zoomed || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      show(dx < 0 ? current + 1 : current - 1);
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', event => {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      if (zoomed) setZoom(false);
+      else close();
+    } else if (event.key === 'ArrowLeft') {
+      show(current - 1);
+    } else if (event.key === 'ArrowRight') {
+      show(current + 1);
+    } else if (event.key === 'z' || event.key === 'Z' || event.key === ' ') {
+      event.preventDefault();
+      setZoom(!zoomed);
+    }
+  });
+})();
+</script>
+</body>
+</html>
