@@ -41,15 +41,15 @@ export const allProjects = [
     status: 'Live',
   },
   {
-    name: '冰原对决',
-    description: '浏览器直玩的百人雪地抢枪 FPS，Rust 服务端，人少时机器人补位',
+    name: 'fy_iceworld online',
+    description: '浏览器直玩的 CS 1.6 fy_iceworld 百人雪地抢枪 FPS，Rust 服务端，人少时机器人补位',
     sticker: 'snowgun',
     featured: true,
     group: '互动与游戏',
     url: 'https://ice.wangyufeng.org/',
     type: 'Browser FPS',
     year: '2026',
-    tags: ['Game', 'FPS', 'Rust', 'WebAssembly', 'WebTransport'],
+    tags: ['Game', 'CS 1.6', 'FPS', 'Rust', 'WebAssembly', 'WebTransport'],
     status: 'Live',
   },
   {
