@@ -222,6 +222,25 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
 
 /* ---- 作品：单列分组，每项一枚像素贴纸 ---- */
 .home-works { margin-top: 6px; }
+.film-link {
+  display: block;
+  max-width: 420px;
+  margin-bottom: 32px;
+  text-decoration: none;
+}
+.film-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 9px;
+}
+.film-link:hover .work-name { color: var(--sp-fire); }
+.film-meta {
+  margin-left: 10px;
+  color: var(--sp-ink2);
+  font-size: 12px;
+}
 .work-group + .work-group { margin-top: 24px; }
 .work-group-title {
   font-family: var(--sp-cn);

@@ -8,7 +8,8 @@ export function HomePage({ posts }) {
   const projectUrls = new Set(allProjects.map((p) => p.url));
   const pages = posts.filter((p) => p.type === 'custom' && !projectUrls.has(`https://wangyufeng.org${p.url}`));
   const articles = posts.filter((p) => p.type !== 'custom');
-  const works = allProjects.filter((p) => p.featured);
+  const films = allProjects.filter((p) => p.featured && p.group === '影像作品');
+  const works = allProjects.filter((p) => p.featured && p.group !== '影像作品');
   const groupedWorks = [
     ...workGroups.map((name) => ({ name, items: works.filter((p) => p.group === name) })),
     { name: '其他', items: works.filter((p) => !workGroups.includes(p.group)) },
@@ -101,6 +102,19 @@ export function HomePage({ posts }) {
 
         {/* 第三列：专题页面 */}
         <aside className="home-notes-col">
+          {films.length > 0 && (
+            <section>
+              <h2 className="home-h2">影像作品</h2>
+              {films.map((film) => (
+                <a key={film.url} className="film-link" href={film.url} target="_blank" rel="noopener noreferrer">
+                  <img src={film.cover} alt="" width="1600" height="900" />
+                  <span className="work-name">{film.name}</span>
+                  <span className="film-meta">B 站 · {film.duration}</span>
+                  <p className="work-desc">{film.description}</p>
+                </a>
+              ))}
+            </section>
+          )}
           <section className="home-notes">
             <h2 className="home-h2">专题页面<span className="home-count">{pages.length}</span></h2>
             <ul className="entry-list note-list">

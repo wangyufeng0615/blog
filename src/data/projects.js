@@ -3,6 +3,19 @@ export const workGroups = ['互动与游戏', 'P 社模组', '工具与应用'];
 
 export const allProjects = [
   {
+    name: '天地几何',
+    description: '从普朗克长度到可观测宇宙，一镜到底跨越 62 个数量级。',
+    featured: true,
+    group: '影像作品',
+    cover: '/tiandi-jihe.jpg',
+    duration: '08:48',
+    url: 'https://www.bilibili.com/video/BV1HdCyzREwc/',
+    type: 'Animated short film',
+    year: '2026',
+    tags: ['Blender', 'Animation', 'Astronomy'],
+    status: 'Live',
+  },
+  {
     name: '群星文本百科',
     description: '群星 4.5.2 全部 15 万条官方中英文本做成的 wiki：按事件分节、引用互链、秒级搜索',
     sticker: 'outerwilds',
