@@ -20,12 +20,14 @@ for (const file of walk(dist)) {
   const canonicals = elements.filter(node => node.tagName === 'link' && attr(node, 'rel') === 'canonical');
   assert.equal(canonicals.length, 1, `Canonical count: ${file}`);
   assert.equal(new URL(attr(canonicals[0], 'href')).origin, 'https://wangyufeng.org', file);
+  const refresh = elements.find(node => node.tagName === 'meta' && attr(node, 'http-equiv')?.toLowerCase() === 'refresh');
   if (attr(elements.find(node => node.tagName === 'html'), 'data-legacy-redirect') !== undefined) {
     const target = new URL(attr(canonicals[0], 'href'));
     assert.ok(fs.existsSync(path.join(dist, decodeURIComponent(target.pathname))), `Redirect target missing: ${file}`);
     redirects++;
     continue;
   }
+  assert.ok(!refresh, `Meta-refresh redirect must be marked data-legacy-redirect: ${file}`);
   const meta = elements.find(node => node.tagName === 'meta' && attr(node, 'name') === 'description');
   assert.ok(attr(meta, 'content')?.length, `Missing description: ${file}`);
   assert.deepEqual(meta.attrs.map(item => item.name).sort(), ['content', 'name'], `Malformed description: ${file}`);
