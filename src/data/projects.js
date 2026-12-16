@@ -26,6 +26,18 @@ export const allProjects = [
     status: 'Live',
   },
   {
+    name: '以日为鉴',
+    description: '如果晚毕业五年，你还会选这条路吗？用 18 幕 3D 场景讲述日本泡沫破裂后一代人的选择。',
+    featured: true,
+    group: '互动与游戏',
+    sticker: 'yi-ri-wei-jian',
+    url: 'https://wangyufeng.org/yi-ri-wei-jian/',
+    type: 'Interactive presentation',
+    year: '2026',
+    tags: ['Three.js', 'Japan', 'History', 'Education'],
+    status: 'Live',
+  },
+  {
     name: '和Atlas一起探索地球',
     description: '随机街景 + AI 解读，我和好朋友玩得很开心，近期最自豪的作品',
     // 历史访问量写死，来源：线上 SQLite visit_history（2026-03-24 上线至 2026-11-09），访客按浏览器匿名 session 去重
