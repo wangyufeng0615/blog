@@ -179,7 +179,7 @@ export const allProjects = [
     name: '王工存储指数',
     description: '追踪 DRAM、NAND、SSD、HBM 价格与情绪的存储行业看板',
     sticker: 'market',
-    url: 'https://wangyufeng.org/storage-trend/',
+    url: 'https://cun.wangyufeng.org/',
     type: 'Industry dashboard',
     year: '2026',
     tags: ['Storage', 'Data', 'Sentiment'],

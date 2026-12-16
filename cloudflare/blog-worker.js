@@ -18,7 +18,7 @@ const API_CATALOG = JSON.stringify(
           { href: `${SITE}/projects.json`, type: 'application/json' },
           { href: `${SITE}/posts.json`, type: 'application/json' },
           { href: `${SITE}/sitemap.xml`, type: 'application/xml' },
-          { href: `${SITE}/storage-trend/latest.json`, type: 'application/json' },
+          { href: 'https://cun.wangyufeng.org/latest.json', type: 'application/json' },
           { href: `${SITE}/outer-wilds-clues/graph.json`, type: 'application/json' },
           { href: 'https://stellaris.wangyufeng.org/catalog.json', type: 'application/json' },
         ],
@@ -30,6 +30,14 @@ const API_CATALOG = JSON.stringify(
 );
 
 const STELLARIS = 'https://stellaris.wangyufeng.org';
+const STORAGE_TREND = 'https://cun.wangyufeng.org';
+
+// Wanggong Storage Index moved to its own unified Worker on 2026-12-16.
+function storageTrendTarget(url) {
+  const rest = url.pathname.slice('/storage-trend'.length) || '/';
+  const targetPath = rest === '/index.html' ? '/' : rest;
+  return STORAGE_TREND + targetPath + url.search;
+}
 
 // The Stellaris text archive moved to its own subdomain on 2026-12-05.
 function stellarisTarget(url) {
@@ -67,6 +75,10 @@ export default {
 
     if (path === '/stellaris' || path.startsWith('/stellaris/')) {
       return Response.redirect(stellarisTarget(url), 301);
+    }
+
+    if (path === '/storage-trend' || path.startsWith('/storage-trend/')) {
+      return Response.redirect(storageTrendTarget(url), 301);
     }
 
     if (path === '/.well-known/api-catalog' && (request.method === 'GET' || request.method === 'HEAD')) {

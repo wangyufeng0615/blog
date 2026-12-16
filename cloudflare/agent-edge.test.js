@@ -13,6 +13,6 @@ test('wantsMarkdown negotiates Accept header accurately', () => {
 test('markdownTargetForPath maps blog routes cleanly', () => {
   assert.deepEqual(markdownTargetForPath('/'), { mdPath: '/index.md', canonical: '/' });
   assert.deepEqual(markdownTargetForPath('/posts/20260425.html'), { mdPath: '/posts/20260425.md', canonical: '/posts/20260425.html' });
-  assert.deepEqual(markdownTargetForPath('/storage-trend/'), { mdPath: '/storage-trend/index.md', canonical: '/storage-trend/' });
+  assert.equal(markdownTargetForPath('/storage-trend/'), null);
   assert.equal(markdownTargetForPath('/ball-moving/'), null);
 });

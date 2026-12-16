@@ -14,7 +14,7 @@ function apiCatalogForOrigin(origin) {
         { href: `${origin}/projects.json`, type: 'application/json' },
         { href: `${origin}/posts.json`, type: 'application/json' },
         { href: `${origin}/sitemap.xml`, type: 'application/xml' },
-        { href: `${origin}/storage-trend/latest.json`, type: 'application/json' },
+        { href: 'https://cun.wangyufeng.org/latest.json', type: 'application/json' },
         { href: `${origin}/outer-wilds-clues/graph.json`, type: 'application/json' },
         { href: 'https://stellaris.wangyufeng.org/catalog.json', type: 'application/json' },
       ]
@@ -50,9 +50,6 @@ export function markdownTargetForPath(pathname, hostname = 'wangyufeng.org') {
   if (pathname === '/' || pathname === '/index.html') return { mdPath: '/index.md', canonical: '/' };
   const postMatch = pathname.match(/^\/posts\/([A-Za-z0-9._-]+?)(?:\.html|\/?)$/);
   if (postMatch) return { mdPath: `/posts/${postMatch[1]}.md`, canonical: `/posts/${postMatch[1]}.html` };
-  if (pathname === '/storage-trend/' || pathname === '/storage-trend/index.html') {
-    return { mdPath: '/storage-trend/index.md', canonical: '/storage-trend/' };
-  }
   if (pathname === '/outer-wilds-clues/' || pathname === '/outer-wilds-clues/index.html') {
     return { mdPath: '/outer-wilds-clues/llms.txt', canonical: '/outer-wilds-clues/' };
   }

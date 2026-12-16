@@ -85,13 +85,34 @@ test("agent-edge only emits alternate markdown Link when HEAD probe succeeds", a
   }
 });
 
-test("main site and storage-trend favicons are valid non-empty ICO files", () => {
-  for (const rel of ["public/favicon.ico", "public/storage-trend/favicon.ico"]) {
-    const bytes = fs.readFileSync(path.join(root, rel));
-    assert.ok(bytes.length > 64, `${rel} is too small`);
-    assert.equal(bytes[0], 0x00);
-    assert.equal(bytes[1], 0x00);
-    assert.equal(bytes[2], 0x01);
-    assert.equal(bytes[3], 0x00);
+test("main site favicon is a valid non-empty ICO file", () => {
+  const bytes = fs.readFileSync(path.join(root, "public/favicon.ico"));
+  assert.ok(bytes.length > 64, "public/favicon.ico is too small");
+  assert.equal(bytes[0], 0x00);
+  assert.equal(bytes[1], 0x00);
+  assert.equal(bytes[2], 0x01);
+  assert.equal(bytes[3], 0x00);
+});
+
+test("blog-worker 301-redirects legacy /storage-trend paths to cun.wangyufeng.org", async () => {
+  const ASSETS = makeAssets({});
+  const cases = [
+    ["https://wangyufeng.org/storage-trend", "https://cun.wangyufeng.org/"],
+    ["https://wangyufeng.org/storage-trend/", "https://cun.wangyufeng.org/"],
+    ["https://wangyufeng.org/storage-trend/index.html", "https://cun.wangyufeng.org/"],
+    ["https://wangyufeng.org/storage-trend/latest.json", "https://cun.wangyufeng.org/latest.json"],
+    ["https://wangyufeng.org/storage-trend/index.md", "https://cun.wangyufeng.org/index.md"],
+    ["https://wangyufeng.org/storage-trend/llms.txt?v=1", "https://cun.wangyufeng.org/llms.txt?v=1"],
+  ];
+  for (const [from, to] of cases) {
+    const res = await blogWorker.fetch(new Request(from), { ASSETS });
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("Location"), to, from);
   }
+
+  const catalogRes = await blogWorker.fetch(new Request("https://wangyufeng.org/.well-known/api-catalog"), { ASSETS });
+  assert.equal(catalogRes.status, 200);
+  const catalog = await catalogRes.text();
+  assert.ok(catalog.includes("https://cun.wangyufeng.org/latest.json"));
+  assert.ok(!catalog.includes("/storage-trend/latest.json"));
 });
