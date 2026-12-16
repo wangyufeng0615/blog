@@ -143,8 +143,14 @@ export default {
 
     const headers = new Headers(upstream.headers);
     const links = [...DISCOVERY_LINKS];
-    if (mdTarget) {
-      links.push(`<${mdTarget.mdPath}>; rel="alternate"; type="text/markdown"`);
+    if (mdTarget && upstream.ok) {
+      const mdUrl = new URL(mdTarget.mdPath, url.origin);
+      const mdProbe = await fetch(new Request(mdUrl.toString(), { method: 'HEAD' }), {
+        cf: { cacheTtl: 600, cacheEverything: true },
+      });
+      if (mdProbe.ok) {
+        links.push(`<${mdTarget.mdPath}>; rel="alternate"; type="text/markdown"`);
+      }
     }
     const existingLink = headers.get('Link');
     headers.set('Link', existingLink ? `${existingLink}, ${links.join(', ')}` : links.join(', '));

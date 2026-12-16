@@ -192,10 +192,18 @@ fs.writeFileSync(path.join(dist, '_headers'), `/ball-moving/assets/*
   Cache-Control: public, max-age=31536000, immutable
 /galton/assets/*
   Cache-Control: public, max-age=31536000, immutable
+/land-below-the-wind/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/land-below-the-wind/styles.css
+  Cache-Control: public, max-age=31536000, immutable
+/land-below-the-wind/assets/*
+  Cache-Control: public, max-age=31536000, immutable
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
 /storage-radar/avatars/*
   Cache-Control: public, max-age=31536000, immutable
+/favicon.ico
+  Cache-Control: public, max-age=604800
 /robots.txt
   Cache-Control: public, max-age=3600
 /sitemap.xml

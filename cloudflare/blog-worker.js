@@ -138,8 +138,13 @@ export default {
 
     const headers = new Headers(assetRes.headers);
     const links = [...DISCOVERY_LINKS];
-    if (mdTarget) {
-      links.push(`<${mdTarget.mdPath}>; rel="alternate"; type="text/markdown"`);
+    if (mdTarget && assetRes.ok) {
+      const mdProbe = await env.ASSETS.fetch(
+        new Request(new URL(mdTarget.mdPath, url.origin).toString(), { method: 'HEAD' })
+      );
+      if (mdProbe.ok) {
+        links.push(`<${mdTarget.mdPath}>; rel="alternate"; type="text/markdown"`);
+      }
     }
     const existingLink = headers.get('Link');
     headers.set('Link', existingLink ? `${existingLink}, ${links.join(', ')}` : links.join(', '));
