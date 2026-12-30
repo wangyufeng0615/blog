@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年王工的预测 review</title>
+  <meta name="description" content="整理 2026 年在 Obsidian 笔记与读者群中的 36 条预测，逐条对照 2026 年底实况并按结果分类标注。">
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --head-bg: #f2eee7;
+      --hover-bg: #f7f4ee;
+      --ink: #3d3d3d;
+      --ink-strong: #232323;
+      --muted: #76726a;
+      --accent: #5c7a6f;
+      --line: #e7e2d9;
+      --line-strong: #d5cec2;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --tag-hit-bg: #d9eee2;
+      --tag-hit-fg: #17543b;
+      --tag-hit-bd: #a5ceb9;
+
+      --tag-mostly-bg: #e6f0f5;
+      --tag-mostly-fg: #245770;
+      --tag-mostly-bd: #bad2e0;
+
+      --tag-mixed-bg: #f8ecd2;
+      --tag-mixed-fg: #87550d;
+      --tag-mixed-bd: #e5cb90;
+
+      --tag-miss-bg: #fae7e4;
+      --tag-miss-fg: #a63425;
+      --tag-miss-bd: #eabfb8;
+
+      --tag-rekt-bg: #efc8c1;
+      --tag-rekt-fg: #73140c;
+      --tag-rekt-bd: #d5958a;
+
+      --tag-pending-bg: #eceef1;
+      --tag-pending-fg: #4e5866;
+      --tag-pending-bd: #d1d7df;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: min(1360px, 94vw);
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 52px) 0 clamp(64px, 6vw, 96px);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 600;
+      color: var(--ink-strong);
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 0 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--hover-bg);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .filter-btn .count {
+      font-family: var(--mono);
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    .filter-btn .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .filter-btn.is-active .dot {
+      background: #ffffff !important;
+    }
+
+    .dot-hit { background: var(--tag-hit-fg); }
+    .dot-mostly { background: var(--tag-mostly-fg); }
+    .dot-mixed { background: var(--tag-mixed-fg); }
+    .dot-miss { background: var(--tag-miss-fg); }
+    .dot-rekt { background: var(--tag-rekt-fg); }
+    .dot-pending { background: var(--tag-pending-fg); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    col.col-spoken { width: 118px; }
+    col.col-claim { width: 33%; }
+    col.col-target { width: 118px; }
+    col.col-actual { width: auto; }
+    col.col-result { width: 108px; }
+
+    thead th {
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--head-bg);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+
+    thead th.col-result-head {
+      text-align: center;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: var(--hover-bg);
+    }
+
+    tbody tr.is-hidden {
+      display: none;
+    }
+
+    td.cell-spoken {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    td.cell-target {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    td.cell-claim {
+      color: var(--ink-strong);
+    }
+
+    td.cell-actual {
+      color: var(--ink);
+    }
+
+    td.cell-result {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tag-hit { background: var(--tag-hit-bg); color: var(--tag-hit-fg); border-color: var(--tag-hit-bd); }
+    .tag-mostly { background: var(--tag-mostly-bg); color: var(--tag-mostly-fg); border-color: var(--tag-mostly-bd); }
+    .tag-mixed { background: var(--tag-mixed-bg); color: var(--tag-mixed-fg); border-color: var(--tag-mixed-bd); }
+    .tag-miss { background: var(--tag-miss-bg); color: var(--tag-miss-fg); border-color: var(--tag-miss-bd); }
+    .tag-rekt { background: var(--tag-rekt-bg); color: var(--tag-rekt-fg); border-color: var(--tag-rekt-bd); }
+    .tag-pending { background: var(--tag-pending-bg); color: var(--tag-pending-fg); border-color: var(--tag-pending-bd); }
+
+    @media (max-width: 980px) {
+      .page {
+        width: min(100%, 96vw);
+      }
+      col.col-spoken { width: 102px; }
+      col.col-target { width: 102px; }
+      col.col-result { width: 96px; }
+      thead th, tbody td {
+        padding: 11px 10px;
+        font-size: 13.5px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: 100%;
+        padding: 20px 14px 72px;
+      }
+
+      .filter-btn {
+        min-height: 44px;
+        padding: 0 14px;
+        font-size: 13.5px;
+      }
+
+      .table-wrap {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      colgroup, thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      tbody tr:hover {
+        background: var(--surface);
+      }
+
+      tbody td {
+        border: 0;
+        padding: 0;
+        text-align: left !important;
+        white-space: normal !important;
+      }
+
+      tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "spoken result"
+          "claim claim"
+          "target target"
+          "actual actual";
+        gap: 8px 10px;
+        align-items: center;
+      }
+
+      td.cell-spoken { grid-area: spoken; font-size: 12.5px; }
+      td.cell-result { grid-area: result; justify-self: end; }
+      td.cell-claim { grid-area: claim; font-size: 14.5px; font-weight: 500; line-height: 1.55; }
+      td.cell-target {
+        grid-area: target;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      td.cell-target::before {
+        content: "预测节点：";
+      }
+      td.cell-actual {
+        grid-area: actual;
+        font-size: 13.5px;
+        line-height: 1.6;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>2026年王工的预测 review</h1>
+      <div class="meta">截至 2026-12-30 · 来源：Obsidian 笔记与读者群发言（6 至 10 月中下旬群聊无本地记录，以笔记补齐）</div>
+    </header>
+
+    <nav class="filters" aria-label="按预测结果筛选">
+      <button class="filter-btn is-active" type="button" data-filter="all">全部 <span class="count">36</span></button>
+      <button class="filter-btn" type="button" data-filter="hit"><span class="dot dot-hit"></span>准确 <span class="count">8</span></button>
+      <button class="filter-btn" type="button" data-filter="mostly"><span class="dot dot-mostly"></span>基本准确 <span class="count">5</span></button>
+      <button class="filter-btn" type="button" data-filter="mixed"><span class="dot dot-mixed"></span>一半准确 <span class="count">5</span></button>
+      <button class="filter-btn" type="button" data-filter="miss"><span class="dot dot-miss"></span>被打脸 <span class="count">6</span></button>
+      <button class="filter-btn" type="button" data-filter="rekt"><span class="dot dot-rekt"></span>惨烈打脸 <span class="count">4</span></button>
+      <button class="filter-btn" type="button" data-filter="pending"><span class="dot dot-pending"></span>待验证 <span class="count">8</span></button>
+    </nav>
+
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col class="col-spoken">
+          <col class="col-claim">
+          <col class="col-target">
+          <col class="col-actual">
+          <col class="col-result">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>发言时间节点</th>
+            <th>当时怎么说的</th>
+            <th>预测时间节点</th>
+            <th>2026 年底实况</th>
+            <th class="col-result-head">预测结果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-status="mostly">
+            <td class="cell-spoken">2026-01-03</td>
+            <td class="cell-claim">个人全量数据沉淀（笔记、录音等）在 AI 时代价值极高；推测 OpenAI 硬件朝 7×24 记录个人数据方向做</td>
+            <td class="cell-target">2026–2027</td>
+            <td class="cell-actual">Obsidian 配合 Agent 与各家长期记忆成为深度用户标配；OpenAI 与 Jony Ive 硬件推迟至 2027 春，爆料形态确为无屏带摄像头的便携环境感知设备</td>
+            <td class="cell-result"><span class="tag tag-mostly">基本准确</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-01-05<br>2026-04-08</td>
+            <td class="cell-claim">寻常质量代码供给很快无限；手写代码将成为高风险行为，不亚于直接 SSH 进生产物理机</td>
+            <td class="cell-target">2026 年内</td>
+            <td class="cell-actual">10–12 月行业共识收敛至 AI 可解决绝大多数代码问题，L3 级 AI 编程协作渗透接近 100%</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="mixed">
+            <td class="cell-spoken">2026-01-16</td>
+            <td class="cell-claim">2026 年存储会出现很多省内存的新算法架构，但单位需求越少其实越利好存储（杰文斯悖论）</td>
+            <td class="cell-target">2026 年内</td>
+            <td class="cell-actual">KVzap、DeepSeek V4.1 Engram（HBM 降 1/4、SSD 降 1/8）等算法密集涌现，长期总量逻辑成立，但二级市场每次发布均按利空砸盘</td>
+            <td class="cell-result"><span class="tag tag-mixed">一半准确</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-01-21</td>
+            <td class="cell-claim">内存暴涨后 SSD 将接力涨价；台积电产能挤占下 CPU 也会涨价</td>
+            <td class="cell-target">2026 年内</td>
+            <td class="cell-actual">TrendForce 口径 2026 全年企业级 SSD 合约价累涨约 235%（Q4 仍涨 23%–28%），服务器 CPU 累涨高达 20%，AMD 全年涨超 115%，Intel 涨超 54%</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-01-27<br>2026-03-11</td>
+            <td class="cell-claim">多模态、tool calling、长期记忆、token 成本都将质变（按看好排序）；OpenClaw 属中间形态，不吃 CPU，上限取决于底层模型</td>
+            <td class="cell-target">2026 年内</td>
+            <td class="cell-actual">多模态（Astra / Skydive）与 tool calling（Opus 5.5 / Neon）质变，同档智能成本降近九成，仅参数级持续学习未商用；OpenClaw 确退居中间形态</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="miss">
+            <td class="cell-spoken">2026-01-30</td>
+            <td class="cell-claim">期待 DeepSeek 春节前推出拉低 token 成本的大招，提醒届时拿住英伟达</td>
+            <td class="cell-target">2026 春节前</td>
+            <td class="cell-actual">春节前 DeepSeek 仅发布 OCR2 与架构论文（V4 延至 4 月），未重演 2025 春节砸盘；全年持有 NVDA 反录得约 24%–28% 下跌</td>
+            <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
+          </tr>
+          <tr data-status="mixed">
+            <td class="cell-spoken">2026-01-30</td>
+            <td class="cell-claim">2026 存储行情极好，不必在意 DRAM / NAND 周期论，AI 下存储已不是传统周期品</td>
+            <td class="cell-target">2026 全年</td>
+            <td class="cell-actual">上半场大涨（MU 全年仍涨 150%–161%，SNDK 涨约 195%）；下半年盈利超预期下华尔街仍按约 4 倍周期市盈率砸盘，MU 自高点 $1,255 回落至 $712–$746，SNDK 拆前跌约 70%</td>
+            <td class="cell-result"><span class="tag tag-mixed">一半准确</span></td>
+          </tr>
+          <tr data-status="mixed">
+            <td class="cell-spoken">2026-01-30<br>2026-04-29</td>
+            <td class="cell-claim">看好排序 MU &gt; SNDK &gt;&gt; STX = WDC，不看好 HDD，认为希捷 30 倍远期市盈率不合理</td>
+            <td class="cell-target">2026–长期</td>
+            <td class="cell-actual">2026 全年涨幅实为 SNDK (+195%) &gt; MU (+150%–161%) &gt; STX (+109%–119%) ≈ WDC (+109%–111%)；半导体存储确跑赢机械盘，但 SNDK 反超 MU 且 HDD 双雄双双翻倍</td>
+            <td class="cell-result"><span class="tag tag-mixed">一半准确</span></td>
+          </tr>
+          <tr data-status="mostly">
+            <td class="cell-spoken">2026-01-30</td>
+            <td class="cell-claim">相比国产算力更看好国产存储（软件门槛远低于 CUDA），关注中韩半导体 ETF 与永赢先锋</td>
+            <td class="cell-target">2026 全年</td>
+            <td class="cell-actual">业绩兑现逻辑成立（兆易创新前三季净利同比 +921%），中韩半导体上半年一度涨超 67%，永赢先锋 Q2 单季 +107.5%；下半年 A 股存储模组大幅回撤，永赢全年回落至 +17%–18%</td>
+            <td class="cell-result"><span class="tag tag-mostly">基本准确</span></td>
+          </tr>
+          <tr data-status="miss">
+            <td class="cell-spoken">2026-03-12</td>
+            <td class="cell-claim">NSFW 赛道上 Grok 具备难以逾越的优势，其余三家道德包袱太重</td>
+            <td class="cell-target">2026 年内</td>
+            <td class="cell-actual">Grok 虽上线 Spicy Mode，但在深伪争议后加锁付费墙与严格内容审核，尺度与实用性均未形成压倒性优势</td>
+            <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
+          </tr>
+          <tr data-status="mostly">
+            <td class="cell-spoken">2026-04-08<br>2026-05-04</td>
+            <td class="cell-claim">将出现个人和小公司用不起的高价模型；免费模式退场，豆包等转向高价订阅、行业看 ARPU；卖裸 token 无粘性</td>
+            <td class="cell-target">2026 年内</td>
+            <td class="cell-actual">下半年 200 美元/月、500 美元/月高价档与企业付费墙落地，豆包 5 月推分档付费，Anthropic ARR 破 810 亿美元；仅“无粘性”在企业工作流与 RSI 层面被证伪</td>
+            <td class="cell-result"><span class="tag tag-mostly">基本准确</span></td>
+          </tr>
+          <tr data-status="mixed">
+            <td class="cell-spoken">2026-04-27<br>2026-05-08</td>
+            <td class="cell-claim">瓶颈排序 存储 &gt; GPU &gt;&gt;&gt; CPU，存储弹性 DRAM &gt; NAND &gt; HBM；今年下半年到明年瓶颈在存储，还轮不到电</td>
+            <td class="cell-target">2026 H2–2027</td>
+            <td class="cell-actual">存储内部排序 DRAM &gt; NAND &gt; HBM 极准（Q4 DRAM 最坚挺，NAND 先转弱）；但明显低估 CPU（AMD 全年涨 115%–120%）与电力散热约束</td>
+            <td class="cell-result"><span class="tag tag-mixed">一半准确</span></td>
+          </tr>
+          <tr data-status="miss">
+            <td class="cell-spoken">2026-05-11<br>2026-08-13</td>
+            <td class="cell-claim">英伟达仍能带来超额回报；算法优化抵不过采购 GB 系列显卡，DeepSeek 涨价利好英伟达</td>
+            <td class="cell-target">2026 下半年</td>
+            <td class="cell-actual">营收端仍强（Q3 $115.8B，Q4 指引 $130B），但股价自 10 月高点 $239 回撤超 40% 至年底 $141–$142（全年 -24% 至 -28%），大幅跑输存储与 AMD</td>
+            <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
+          </tr>
+          <tr data-status="miss">
+            <td class="cell-spoken">2026-05-13</td>
+            <td class="cell-claim">黄仁勋访华可能推动 H200 放行进入中国，形成多方双赢</td>
+            <td class="cell-target">2026 年内</td>
+            <td class="cell-actual">年初虽设严苛逐案审批框架，但下半年因走私调查、参议院听证及 12 月国会通过《出口管制现代化法案》全面收紧</td>
+            <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
+          </tr>
+          <tr data-status="rekt">
+            <td class="cell-spoken">2026-05-14<br>2026-05-27</td>
+            <td class="cell-claim">Google TPU 训练没跟上、路线没有前途，不再押注 TPU；Gemini 榜单强但实际干活弱，无人主力使用</td>
+            <td class="cell-target">2026 下半年</td>
+            <td class="cell-actual">Alphabet Q3 云营收同比 +103% 至 307 亿美元、积压 5,608 亿美元，核心驱动即为 TPU Systems 外销；11 月 Gemini 4 Neon 与 12 月 Gemini Helium 进入一线主力梯队（GOOG 股价受停回购与增发压制全年跌 7%–9%）</td>
+            <td class="cell-result"><span class="tag tag-rekt">惨烈打脸</span></td>
+          </tr>
+          <tr data-status="mixed">
+            <td class="cell-spoken">2026-05-18</td>
+            <td class="cell-claim">大模型将成 OpenAI + Anthropic 双寡头（占 90%+），其余厂商喝汤</td>
+            <td class="cell-target">中长期</td>
+            <td class="cell-actual">算力重资产拉大头部代差的逻辑成立，但漏算 Google 强势重返第一梯队，格局实为三巨头而非双寡头</td>
+            <td class="cell-result"><span class="tag tag-mixed">一半准确</span></td>
+          </tr>
+          <tr data-status="miss">
+            <td class="cell-spoken">2026-05-19</td>
+            <td class="cell-claim">情感类 token 消费是坚实收入来源；OpenAI 砍掉 GPT-4o 亲和力后会想明白，推出 GPT-5o</td>
+            <td class="cell-target">2026 下半年</td>
+            <td class="cell-actual">情感陪伴需求扎实，但 OpenAI 至 GPT-6.3 时代仍严控情感依赖、未推出高亲和力 GPT-5o，亲和力口碑反而被 Gemini 4 Neon 等抢占</td>
+            <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
+          </tr>
+          <tr data-status="mostly">
+            <td class="cell-spoken">2026-05-21</td>
+            <td class="cell-claim">出走创业的大牛（如 Ilya 的 SSI）会因缺算力回流大实验室，主线仍在大厂</td>
+            <td class="cell-target">2026 下半年</td>
+            <td class="cell-actual">SSI 全年零公开产品，联合创始人 Daniel Gross 转投 Meta，多名研究员回流大厂；但 Ilya 本人未回流，7 月获英伟达战略投资与 Vera Rubin 10 倍算力支持</td>
+            <td class="cell-result"><span class="tag tag-mostly">基本准确</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-05-22</td>
+            <td class="cell-claim">过两年内存成本可能占到手机 BOM 成本的 50%</td>
+            <td class="cell-target">2027–2028</td>
+            <td class="cell-actual">尚未到期；后续跟踪 2027–2028 旗舰机型拆机 BOM 中 DRAM 与 NAND 占比</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-06-02<br>2026-09-14</td>
+            <td class="cell-claim">市场必再对 AI 与存储爆发“泡沫崩盘式”剧烈质疑，在顶级模型溢出大众生活前存储必再遭质疑</td>
+            <td class="cell-target">2026 下半年</td>
+            <td class="cell-actual">7 月先回调一波，10–11 月全市场爆发“硬件估值黄昏与供给过剩”质疑潮，费城半导体跌 37%，MU 自高点 $1,255 腰斩至 $548，SNDK 跌约 70%</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="rekt">
+            <td class="cell-spoken">2026-06-13<br>2026-06-15</td>
+            <td class="cell-claim">看好美光（MU）年底涨至 1,500–1,600 美元</td>
+            <td class="cell-target">2026 年底</td>
+            <td class="cell-actual">MU 年内最高触及 10 月的 $1,255，11 月跌至 $548，12 月底收在 $712–$746，距目标价差约一半；盈利兑现但估值倍数受压</td>
+            <td class="cell-result"><span class="tag tag-rekt">惨烈打脸</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-09-14</td>
+            <td class="cell-claim">AI 前途不依赖大众消费级 App，核心场景在游戏、视频、成人、金融、科研与国防</td>
+            <td class="cell-target">2026 下半年起</td>
+            <td class="cell-actual">下半年算力与估值爆发主要由科研（数学千禧年难题连破、生物万级 Agent）、企业工程、3D 与游戏、网安及国防驱动，而非国民级消费 App</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-10-03</td>
+            <td class="cell-claim">英伟达历史新高（约 $239）时预警：CUDA 护城河不够充分，Agent 极擅长写性能指标明确的软件库</td>
+            <td class="cell-target">中期</td>
+            <td class="cell-actual">40 天后（11/13）Anthropic 披露 Mythos 3 天将推理栈移植至 AMD MI355X；12/19 OpenAI 零先验 28 小时为 Etched 芯片写出达理论上限 97% 算子；NVDA 自高点跌超 40%</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="mostly">
+            <td class="cell-spoken">2026-10-28<br>2026-11-23</td>
+            <td class="cell-claim">受算力与反蒸馏限制，国产模型在最前沿出现掉队迹象</td>
+            <td class="cell-target">2026 年底</td>
+            <td class="cell-actual">截至年底，在长程自治、实时桌面操控（Skydive）及形式化科研上，国产模型与海外最前沿确已拉开代差；性价比与本土生态仍有份额</td>
+            <td class="cell-result"><span class="tag tag-mostly">基本准确</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-10-30<br>2026-12-04</td>
+            <td class="cell-claim">网络安全迎来大周期（everyday is zero day，攻守失衡，AI 扩散急先锋，比拼 token 实力）</td>
+            <td class="cell-target">近期–2027</td>
+            <td class="cell-actual">12 月初 NSA 发后量子警示，OpenAI 与 Anthropic 罕见联合发密码学安全警报，AI 网安攻防临界线引发关注，网安板块大涨创 52 周新高</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="rekt">
+            <td class="cell-spoken">2026-11-13<br>2026-11-21</td>
+            <td class="cell-claim">11/13 黄仁勋辞职当日称以后可能没有 GeForce；11/21 周六预言“周一 -20% 见”</td>
+            <td class="cell-target">1–2 周内</td>
+            <td class="cell-actual">10 天后（11/23）黄仁勋全票复职，当日 NVDA 单日暴涨 +31.5%，MU 单日暴涨 +19.04%，走势完全相反</td>
+            <td class="cell-result"><span class="tag tag-rekt">惨烈打脸</span></td>
+          </tr>
+          <tr data-status="miss">
+            <td class="cell-spoken">2026-11-16</td>
+            <td class="cell-claim">用 Codex CLI 剪辑视频后判断剪映会员将卖不动，软件应用层缺乏护城河</td>
+            <td class="cell-target">短期</td>
+            <td class="cell-actual">仅在极客与开发者圈层成立，大众创作者远未转向命令行剪辑，属先行者体感过度外推</td>
+            <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-11-18<br>2026-11-23</td>
+            <td class="cell-claim">AI 将消除大学专业精细分工；软件测试、多数前后端开发及游戏数值、非核心美术将被替代 50%–99%</td>
+            <td class="cell-target">2027–2029</td>
+            <td class="cell-actual">尚未到期；后续跟踪高校专业调整及软件、游戏大厂岗位结构变化</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+          <tr data-status="hit">
+            <td class="cell-spoken">2026-11-23</td>
+            <td class="cell-claim">黎曼猜想 Lean 证明之后，凡具清晰定量验证指标的领域，AI 突破与替代速度将远超多数人预期</td>
+            <td class="cell-target">近期–2027</td>
+            <td class="cell-actual">随后 37 天内 VP≠VNP、ERH、Beal 猜想、千禧年难题 BSD 猜想与强 BSD 先后通过 MIT 核验，年底出现 1,816 万行朗兰兹互反律 Lean 证明；OpenAI 28 小时写出 97% 上限 ASIC 算子</td>
+            <td class="cell-result"><span class="tag tag-hit">准确</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-12-13</td>
+            <td class="cell-claim">Diffusion 生图生视频模型重要性快速下降，沦为 LLM 的一个 tool，LLM 将通吃世界模型与具身智能</td>
+            <td class="cell-target">2027–2028</td>
+            <td class="cell-actual">尚未到期；后续跟踪统一多模态自回归架构与纯扩散模型的份额变化</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-12-14</td>
+            <td class="cell-claim">一年赌约：AI 在文字、画面、声音与具身（含 3D 人脸建模过恐怖谷）上的拟人程度接近 100% 解决</td>
+            <td class="cell-target">2027-12-14</td>
+            <td class="cell-actual">尚未到期；2027 年 12 月 14 日实测 3D 人脸与音视频拟真度</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-12-14</td>
+            <td class="cell-claim">OpenAI、Anthropic、Google 三巨头打包是未来十年最佳标的；前沿模型厂将来主要不靠卖裸 token 赚钱</td>
+            <td class="cell-target">2027–2036</td>
+            <td class="cell-actual">尚未到期；后续跟踪三家非 token 收入占比及长期累计回报</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+          <tr data-status="rekt">
+            <td class="cell-spoken">2026-12-15</td>
+            <td class="cell-claim">推测 Gemini 作为追赶方已把牌掏空，短期内不一定有新模型了</td>
+            <td class="cell-target">短期（数周）</td>
+            <td class="cell-actual">5 天后（12/20）Google 正式发布 Gemini Helium</td>
+            <td class="cell-result"><span class="tag tag-rekt">惨烈打脸</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-12-16<br>2026-12-19</td>
+            <td class="cell-claim">2027 年底迎来“AI 接管通用桌面工作流”大众共识爆发；传统 Harness 层被模型内置；人类工作留在 Token 供不应求处</td>
+            <td class="cell-target">2027 年底</td>
+            <td class="cell-actual">尚未到期；后续跟踪桌面 Computer Use 普及度、独立 Harness 存活率与网安/量化/科研人力需求</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-12-21<br>2026-12-24</td>
+            <td class="cell-claim">GPT-Ada 很难放给普通用户（甚至永远不放）；存储利润率必然下滑，但需求周期拉长仍能推动估值修复</td>
+            <td class="cell-target">2027–2028</td>
+            <td class="cell-actual">尚未到期；后续跟踪 GPT-Ada 开放策略、美光毛利率与市盈率变化</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+          <tr data-status="pending">
+            <td class="cell-spoken">2026-12-29</td>
+            <td class="cell-claim">无创脑机接口配合前沿模型，能在人类意识到决策前预测其行为</td>
+            <td class="cell-target">未来数年</td>
+            <td class="cell-actual">尚未到期；后续跟踪无创 BCI 与 AI 行为预测实验进展</td>
+            <td class="cell-result"><span class="tag tag-pending">待验证</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var rows = document.querySelectorAll('tbody tr');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          rows.forEach(function (row) {
+            var match = filter === 'all' || row.getAttribute('data-status') === filter;
+            row.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
