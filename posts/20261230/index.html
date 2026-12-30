@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2026年王工的预测 review</title>
-  <meta name="description" content="按主题整理 2026 年在 Obsidian 笔记与读者群中的 28 条已见分晓预测，对照年底实况并按结果分类标注。">
+  <meta name="description" content="按主题整理 2026 年在 Obsidian 笔记与读者群中的 27 条已见分晓预测，对照年底实况并按结果分类标注。">
   <style>
     :root {
       --bg: #faf9f7;
@@ -64,7 +64,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px 24px;
-      margin-bottom: 20px;
+      margin-bottom: 28px;
     }
 
     h1 {
@@ -80,75 +80,12 @@
       color: var(--muted);
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1;
-      padding: 0 13px;
-      min-height: 36px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      background: var(--hover-bg);
-    }
-
-    .filter-btn.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .filter-btn .count {
-      font-family: var(--mono);
-      font-size: 12px;
-      opacity: 0.78;
-    }
-
-    .filter-btn .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex: 0 0 auto;
-    }
-
-    .filter-btn.is-active .dot {
-      background: #ffffff !important;
-    }
-
-    .dot-rekt { background: var(--tag-rekt-fg); }
-    .dot-miss { background: var(--tag-miss-fg); }
-    .dot-mixed { background: var(--tag-mixed-fg); }
-    .dot-mostly { background: var(--tag-mostly-fg); }
-    .dot-hit { background: var(--tag-hit-fg); }
-
     .group {
       margin-bottom: 34px;
     }
 
     .group:last-of-type {
       margin-bottom: 0;
-    }
-
-    .group.is-hidden {
-      display: none;
     }
 
     .group-title {
@@ -219,10 +156,6 @@
       background: var(--hover-bg);
     }
 
-    tbody tr.is-hidden {
-      display: none;
-    }
-
     td.cell-spoken {
       font-family: var(--mono);
       font-size: 13px;
@@ -284,12 +217,6 @@
       .page {
         width: 100%;
         padding: 20px 14px 72px;
-      }
-
-      .filter-btn {
-        min-height: 44px;
-        padding: 0 14px;
-        font-size: 13.5px;
       }
 
       .table-wrap {
@@ -363,15 +290,6 @@
       <h1>2026年王工的预测 review</h1>
       <div class="meta">截至 2026-12 · 来源：Obsidian 笔记与读者群发言（6 至 10 月中下旬群聊无本地记录，以笔记补齐）</div>
     </header>
-
-    <nav class="filters" aria-label="按预测结果筛选">
-      <button class="filter-btn is-active" type="button" data-filter="all">全部 <span class="count">28</span></button>
-      <button class="filter-btn" type="button" data-filter="rekt"><span class="dot dot-rekt"></span>惨烈打脸 <span class="count">4</span></button>
-      <button class="filter-btn" type="button" data-filter="miss"><span class="dot dot-miss"></span>被打脸 <span class="count">6</span></button>
-      <button class="filter-btn" type="button" data-filter="mixed"><span class="dot dot-mixed"></span>一半准确 <span class="count">5</span></button>
-      <button class="filter-btn" type="button" data-filter="mostly"><span class="dot dot-mostly"></span>基本准确 <span class="count">5</span></button>
-      <button class="filter-btn" type="button" data-filter="hit"><span class="dot dot-hit"></span>准确 <span class="count">8</span></button>
-    </nav>
 
     <section class="group" data-group>
       <h2 class="group-title">芯片、算力与模型格局 <span class="group-count">9</span></h2>
@@ -463,7 +381,7 @@
     </section>
 
     <section class="group" data-group>
-      <h2 class="group-title">存储周期与硬件供应链 <span class="group-count">8</span></h2>
+      <h2 class="group-title">存储周期与硬件供应链 <span class="group-count">7</span></h2>
       <div class="table-wrap">
         <table>
           <colgroup>
@@ -483,13 +401,6 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-status="rekt">
-              <td class="cell-spoken">2026-06</td>
-              <td class="cell-claim">看好美光（MU）年底涨至 1,500–1,600 美元</td>
-              <td class="cell-target">2026-12</td>
-              <td class="cell-actual">MU 年内最高触及 10 月的 $1,255，11 月跌至 $548，12 月底收在 $712–$746，距目标价差约一半；盈利兑现但估值倍数受压</td>
-              <td class="cell-result"><span class="tag tag-rekt">惨烈打脸</span></td>
-            </tr>
             <tr data-status="mixed">
               <td class="cell-spoken">2026-01</td>
               <td class="cell-claim">2026 年存储会出现很多省内存的新算法架构，但单位需求越少其实越利好存储（杰文斯悖论）</td>
@@ -579,12 +490,12 @@
               <td class="cell-actual">情感陪伴需求扎实，但 OpenAI 至 GPT-6.3 时代仍严控情感依赖、未推出高亲和力 GPT-5o，亲和力口碑反而被 Gemini 4 Neon 等抢占</td>
               <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
             </tr>
-            <tr data-status="miss">
+            <tr data-status="mixed">
               <td class="cell-spoken">2026-11</td>
               <td class="cell-claim">用 Codex CLI 剪辑视频后判断剪映会员将卖不动，软件应用层缺乏护城河</td>
-              <td class="cell-target">2026 年内</td>
-              <td class="cell-actual">仅在极客与开发者圈层成立，大众创作者远未转向命令行剪辑，属先行者体感过度外推</td>
-              <td class="cell-result"><span class="tag tag-miss">被打脸</span></td>
+              <td class="cell-target">2026 年起</td>
+              <td class="cell-actual">AI Agent 自动挑素材与剪辑已成明确趋势，传统纯时间轴工具明显承压；但剪映与 CapCut 也已同步内置 AI Agent 深化付费变现，且距发言仅一个半月，短期尚未出现会员卖不动</td>
+              <td class="cell-result"><span class="tag tag-mixed">一半准确</span></td>
             </tr>
             <tr data-status="mostly">
               <td class="cell-spoken">2026-01</td>
@@ -647,30 +558,5 @@
       </div>
     </section>
   </main>
-
-  <script>
-    (function () {
-      var buttons = document.querySelectorAll('.filter-btn');
-      var groups = document.querySelectorAll('[data-group]');
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
-          buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-          groups.forEach(function (group) {
-            var rows = group.querySelectorAll('tbody tr');
-            var visible = 0;
-            rows.forEach(function (row) {
-              var match = filter === 'all' || row.getAttribute('data-status') === filter;
-              row.classList.toggle('is-hidden', !match);
-              if (match) visible += 1;
-            });
-            group.classList.toggle('is-hidden', visible === 0);
-            var badge = group.querySelector('.group-count');
-            if (badge) badge.textContent = String(visible);
-          });
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
