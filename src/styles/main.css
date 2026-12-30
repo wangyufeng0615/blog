@@ -614,8 +614,10 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
 
 .post-content th,
 .post-content td {
-  padding: 9px 12px;
+  padding: 10px 11px;
   border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 .post-content th {
@@ -623,6 +625,7 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
   color: var(--ink);
   border-bottom: 1.5px solid #d6ccb8;
   background: rgba(235, 227, 212, 0.45);
+  white-space: nowrap;
 }
 
 .post-content td {
@@ -631,6 +634,12 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
 
 .post-content tbody tr:last-child td {
   border-bottom-color: #d6ccb8;
+}
+
+@media (min-width: 701px) {
+  .post-content td:first-child {
+    white-space: nowrap;
+  }
 }
 
 .post-footer {
@@ -710,4 +719,6 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
     text-align: left;
   }
   .home-machine a { margin-left: 0; margin-right: 16px; }
+  .post-content table { font-size: 13px; line-height: 1.55; }
+  .post-content th, .post-content td { padding: 8px 7px; }
 }
