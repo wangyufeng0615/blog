@@ -7,7 +7,7 @@ function modStats(workshopId) {
 }
 
 // 页面展示 name/description/sticker；featured 进首页「作品」（按 group 分组），其余进「车库杂物」；其余字段供 projects.json 和 JSON-LD 使用
-export const workGroups = ['互动与游戏', 'P 社模组', '工具与应用'];
+export const workGroups = ['互动与游戏', '工具与应用'];
 
 export const allProjects = [
   {
@@ -86,16 +86,15 @@ export const allProjects = [
     status: 'Live',
   },
   {
-    name: 'EU5 模组百科',
-    // 词条数写死，来源：eu5-wiki build_data 输出，2026-11-14
-    description: '我三个 EU5 模组的中英文地图百科，收录地块、人物等 4.3 万词条',
+    name: 'P 社模组百科',
+    description: 'EU5、CK3、维多利亚 3 与 EU4 模组的多语言历史词条与事件百科，收录 9 万+ 词条',
     sticker: 'eu5',
     featured: true,
     group: 'P 社模组',
-    url: 'https://eu5.wangyufeng.org',
+    url: 'https://lore.wangyufeng.org/',
     type: 'Game wiki',
     year: '2026',
-    tags: ['Europa Universalis V', 'Wiki', 'Map', 'Bilingual'],
+    tags: ['Paradox', 'Europa Universalis V', 'Crusader Kings III', 'Victoria 3', 'Wiki'],
     status: 'Live',
   },
   {

@@ -1,15 +1,17 @@
 import { escapeHtml } from '../../src/templates/escape.js';
 
 const VIEW_W = 2160;
-const VIEW_H = 1440;
-const X0 = 172;
-const X1 = 1500;
-const Y0 = 1300;
+const VIEW_H = 1420;
+const X0 = 176;
+const X1 = 1415;
+const Y0 = 1275;
 const Y_TOP_LIMIT = 365;
-const AXIS_TOP_Y = 204;
-const DOT_X = 1562;
-const TEXT_X = 1598;
-const NUM_X = 2112;
+const AXIS_TOP_Y = 210;
+const DOT_X = 1478;
+const TEXT_X = 1518;
+const NUM_X = 2114;
+const WORKSHOP_AUTHOR_URL = 'https://steamcommunity.com/profiles/76561198021158813/myworkshopfiles/';
+const LORE_WIKI_URL = 'https://lore.wangyufeng.org/';
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -410,7 +412,7 @@ export function renderParadoxModChartSvg(data, options = {}) {
   // 6. Y-axis tick labels
   for (const val of yScale.ticks) {
     parts.push(
-      `<text x="136" y="${r1(yOf(val) + 4)}" text-anchor="end" dominant-baseline="central" font-size="48" fill="#1f1f1f">${escapeHtml(formatK(val))}</text>`
+      `<text x="138" y="${r1(yOf(val) + 4)}" text-anchor="end" dominant-baseline="central" font-size="54" fill="#1f1f1f">${escapeHtml(formatK(val))}</text>`
     );
   }
 
@@ -424,18 +426,27 @@ export function renderParadoxModChartSvg(data, options = {}) {
       );
     }
     parts.push(
-      `<text x="${r1(tx)}" y="${r1(Y0 + 58)}" text-anchor="middle" dominant-baseline="central" font-size="48" fill="#1f1f1f">${escapeHtml(tick.label)}</text>`
+      `<text x="${r1(tx)}" y="${r1(Y0 + 62)}" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#1f1f1f">${escapeHtml(tick.label)}</text>`
     );
   }
 
-  // 8. Title & bold total readout above peak dot
-  parts.push(
-    `<text x="82" y="106" text-anchor="start" dominant-baseline="central" font-size="86" font-weight="700" fill="#1f1f1f">${escapeHtml(summary.title)}</text>`
-  );
-  const totalTextY = Math.max(AXIS_TOP_Y + 48, endY - 72);
-  parts.push(
-    `<text x="${r1(X1 - 24)}" y="${r1(totalTextY)}" text-anchor="end" dominant-baseline="central" font-size="78" font-weight="700" fill="#1f1f1f">${escapeHtml(formatNumber(summary.total))}</text>`
-  );
+  // 8. Title & bold total readout above peak dot (clickable main area -> Paradox Lore Wiki / Workshop)
+  const totalTextY = Math.max(AXIS_TOP_Y + 46, endY - 78);
+  const titleMarkup = [
+    `<text x="76" y="106" text-anchor="start" dominant-baseline="central" font-size="94" font-weight="700" fill="#1f1f1f">${escapeHtml(summary.title)}</text>`,
+    `<text x="${r1(X1 - 18)}" y="${r1(totalTextY)}" text-anchor="end" dominant-baseline="central" font-size="86" font-weight="700" fill="#1f1f1f">${escapeHtml(formatNumber(summary.total))}</text>`,
+  ].join('');
+  if (interactive) {
+    const mainHref = options.mainHref || LORE_WIKI_URL;
+    parts.push(
+      `<a class="mod-chart-main-link" href="${escapeHtml(mainHref)}" target="_blank" rel="noopener noreferrer" aria-label="前往 P 社模组百科与创意工坊合集">` +
+        `<rect x="40" y="36" width="${r1(X1 + 20)}" height="${r1(Y0 - 20)}" fill="transparent" />` +
+        titleMarkup +
+      `</a>`
+    );
+  } else {
+    parts.push(titleMarkup);
+  }
 
   // 9. Right-side legend (top to bottom) with dashed Bezier connectors
   const revLayers = [...summary.layers].reverse();
@@ -444,7 +455,7 @@ export function renderParadoxModChartSvg(data, options = {}) {
     const origIdx = nLayers - 1 - rIdx;
     return 0.5 * (yCurves[origIdx + 1][N - 1] + yCurves[origIdx][N - 1]);
   });
-  const legendYs = resolveLegendPositions(bandMids, 96, 320, 1248);
+  const legendYs = resolveLegendPositions(bandMids, 108, 305, 1235);
 
   for (let i = 0; i < revLayers.length; i++) {
     const layer = revLayers[i];
@@ -455,18 +466,20 @@ export function renderParadoxModChartSvg(data, options = {}) {
     const mx = 0.5 * (cx0 + cx1);
     const my = 0.4 * bmY + 0.6 * legY;
     parts.push(
-      `<path d="M${r1(cx0)},${r1(bmY)} Q${r1(mx)},${r1(my)} ${r1(cx1)},${r1(legY)}" fill="none" stroke="#8f8c84" stroke-opacity="0.85" stroke-width="4.0" stroke-dasharray="10 11" stroke-linecap="round" />`
+      `<path d="M${r1(cx0)},${r1(bmY)} Q${r1(mx)},${r1(my)} ${r1(cx1)},${r1(legY)}" fill="none" stroke="#8f8c84" stroke-opacity="0.85" stroke-width="4.2" stroke-dasharray="10 11" stroke-linecap="round" />`
     );
 
     const rowInner = [
-      `<circle cx="${DOT_X}" cy="${r1(legY)}" r="15" fill="${layer.dotFill}" stroke="${layer.dotEdge}" stroke-width="6" />`,
-      `<text x="${TEXT_X}" y="${r1(legY + 3)}" text-anchor="start" dominant-baseline="central" font-size="50" fill="#1f1f1f">${escapeHtml(layer.label)}</text>`,
-      `<text x="${NUM_X}" y="${r1(legY + 3)}" text-anchor="end" dominant-baseline="central" font-size="50" fill="#1f1f1f">${escapeHtml(formatNumber(layer.val))}</text>`,
+      `<rect x="${DOT_X - 24}" y="${r1(legY - 46)}" width="${NUM_X - DOT_X + 38}" height="92" rx="14" fill="transparent" class="mod-chart-hit" />`,
+      `<circle cx="${DOT_X}" cy="${r1(legY)}" r="16" fill="${layer.dotFill}" stroke="${layer.dotEdge}" stroke-width="6.2" />`,
+      `<text x="${TEXT_X}" y="${r1(legY + 3)}" text-anchor="start" dominant-baseline="central" font-size="56" fill="#1f1f1f">${escapeHtml(layer.label)}</text>`,
+      `<text x="${NUM_X}" y="${r1(legY + 3)}" text-anchor="end" dominant-baseline="central" font-size="56" fill="#1f1f1f">${escapeHtml(formatNumber(layer.val))}</text>`,
     ].join('');
 
-    if (interactive && layer.url) {
+    const rowHref = layer.key === 'other' ? WORKSHOP_AUTHOR_URL : layer.url;
+    if (interactive && rowHref) {
       parts.push(
-        `<a class="mod-chart-legend-link" href="${escapeHtml(layer.url)}" target="_blank" rel="noopener noreferrer">${rowInner}</a>`
+        `<a class="mod-chart-legend-link" href="${escapeHtml(rowHref)}" target="_blank" rel="noopener noreferrer">${rowInner}</a>`
       );
     } else {
       parts.push(`<g>${rowInner}</g>`);
