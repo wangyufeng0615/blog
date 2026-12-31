@@ -162,6 +162,9 @@ export default {
     headers.set('Link', existingLink ? `${existingLink}, ${links.join(', ')}` : links.join(', '));
     headers.set('Content-Signal', CONTENT_SIGNAL);
     appendVary(headers, 'Accept');
+    if (url.hostname === 'origin-blog.wangyufeng.org' && request.headers.get('X-Blog-Proxy') !== 'sg-caddy') {
+      headers.set('X-Robots-Tag', 'noindex');
+    }
 
     return new Response(assetRes.body, {
       status: assetRes.status,

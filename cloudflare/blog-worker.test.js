@@ -116,3 +116,20 @@ test("blog-worker 301-redirects legacy /storage-trend paths to cun.wangyufeng.or
   assert.ok(catalog.includes("https://cun.wangyufeng.org/latest.json"));
   assert.ok(!catalog.includes("/storage-trend/latest.json"));
 });
+
+test("blog-worker adds X-Robots-Tag noindex on direct origin-blog requests but not proxied SG Caddy requests", async () => {
+  const ASSETS = makeAssets({
+    "/index.html": { body: "<html><body>home</body></html>", contentType: "text/html; charset=utf-8" },
+  });
+
+  const directOrigin = await blogWorker.fetch(new Request("https://origin-blog.wangyufeng.org/"), { ASSETS });
+  assert.equal(directOrigin.status, 200);
+  assert.equal(directOrigin.headers.get("X-Robots-Tag"), "noindex");
+
+  const proxiedOrigin = await blogWorker.fetch(
+    new Request("https://origin-blog.wangyufeng.org/", { headers: { "X-Blog-Proxy": "sg-caddy" } }),
+    { ASSETS }
+  );
+  assert.equal(proxiedOrigin.status, 200);
+  assert.equal(proxiedOrigin.headers.get("X-Robots-Tag"), null);
+});

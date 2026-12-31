@@ -26,6 +26,10 @@
     {
       "pattern": "wangyufeng.org/*",
       "zone_name": "wangyufeng.org"
+    },
+    {
+      "pattern": "origin-blog.wangyufeng.org/*",
+      "zone_name": "wangyufeng.org"
     }
   ],
   "observability": {
