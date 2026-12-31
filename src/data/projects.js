@@ -1,3 +1,11 @@
+import paradoxModStats from './paradox-mod-stats.json' with { type: 'json' };
+import { formatApproxStats } from '../../scripts/lib/paradox-mod-chart.js';
+
+function modStats(workshopId) {
+  const subs = paradoxModStats.mods?.[workshopId]?.subscriptions;
+  return Number.isFinite(subs) ? formatApproxStats(subs) : undefined;
+}
+
 // 页面展示 name/description/sticker；featured 进首页「作品」（按 group 分组），其余进「车库杂物」；其余字段供 projects.json 和 JSON-LD 使用
 export const workGroups = ['互动与游戏', 'P 社模组', '工具与应用'];
 
@@ -92,9 +100,8 @@ export const allProjects = [
   },
   {
     name: '所有地块的描述 · EU5 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 4,389；专题页 eu5-descriptions 要一起改
     description: '给游戏里 28,316 个空白地块补上中英文历史介绍',
-    stats: 'Steam 创意工坊 4,300+ 订阅',
+    stats: modStats('3830305546'),
     sticker: 'eu5',
     featured: true,
     group: 'P 社模组',
@@ -106,9 +113,8 @@ export const allProjects = [
   },
   {
     name: '所有历史人物的描述 · EU5 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 1,898
     description: '给 7,789 位历史人物补上中英文生平，悬停头像直接看',
-    stats: 'Steam 创意工坊 1,800+ 订阅',
+    stats: modStats('3833397845'),
     sticker: 'eu5-characters',
     featured: true,
     group: 'P 社模组',
@@ -120,9 +126,8 @@ export const allProjects = [
   },
   {
     name: '描述扩展 · EU5 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 1,508
     description: '给 7,075 个国家、王朝、文化、宗教和圣地补上中英文介绍',
-    stats: 'Steam 创意工坊 1,500+ 订阅',
+    stats: modStats('3838927963'),
     sticker: 'eu5-expanded',
     featured: true,
     group: 'P 社模组',
@@ -134,9 +139,8 @@ export const allProjects = [
   },
   {
     name: '更多词条 · CK3 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 1,356
     description: '给 12,681 个头衔、人物、文化和圣地补上历史介绍，支持全 9 种语言与内链',
-    stats: 'Steam 创意工坊 1,300+ 订阅',
+    stats: modStats('3846107142'),
     sticker: 'ck3',
     featured: true,
     group: 'P 社模组',
@@ -148,9 +152,8 @@ export const allProjects = [
   },
   {
     name: '所有省份和伟大工程的描述 · EU4 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 1,292
     description: '给 3,272 个省份和 139 座伟大工程补上中英文介绍',
-    stats: 'Steam 创意工坊 1,200+ 订阅',
+    stats: modStats('3833082096'),
     sticker: 'eu4',
     featured: true,
     group: 'P 社模组',
@@ -162,9 +165,8 @@ export const allProjects = [
   },
   {
     name: '更多词条 · 维多利亚 3 模组',
-    // 订阅数写死，来源：Steam 创意工坊接口，2026-12-03 当前订阅 376
     description: '给 6,714 个地域、国家、人物、公司和奇观补上历史介绍，支持全 11 种语言',
-    stats: 'Steam 创意工坊 300+ 订阅',
+    stats: modStats('3845677160'),
     sticker: 'vic3',
     featured: true,
     group: 'P 社模组',

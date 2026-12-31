@@ -7,12 +7,15 @@ import { frontmatter, summarize, sourceModified } from './lib/content.js';
 import { escapeHtml, scriptJson } from '../src/templates/escape.js';
 import MarkdownIt from 'markdown-it';
 import { allProjects } from '../src/data/projects.js';
+import { renderParadoxModChartSvg, summarizeParadoxStats } from './lib/paradox-mod-chart.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const POSTS_DIR = path.join(ROOT, 'posts');
 const DIST_DIR = path.join(ROOT, 'dist');
 const STYLES_FILE = path.join(ROOT, 'src/styles/main.css');
+const MOD_STATS_FILE = path.join(ROOT, 'src/data/paradox-mod-stats.json');
+const MOD_FONT_FILE = path.join(ROOT, 'public/fonts/xiaolai-chart.woff');
 const TEMP_DIR = path.join(ROOT, '.temp');
 
 const md = new MarkdownIt({
@@ -528,8 +531,22 @@ function buildCustomPosts(posts) {
   }
 }
 
+function buildModChartData() {
+  const stats = JSON.parse(fs.readFileSync(MOD_STATS_FILE, 'utf-8'));
+  const summary = summarizeParadoxStats(stats);
+  const svg = renderParadoxModChartSvg(stats, { interactive: true });
+  const fontBytes = fs.existsSync(MOD_FONT_FILE) ? fs.readFileSync(MOD_FONT_FILE) : null;
+  const embeddedFontDataUri = fontBytes ? `data:font/woff;base64,${fontBytes.toString('base64')}` : '';
+  const standaloneSvg = renderParadoxModChartSvg(stats, {
+    interactive: false,
+    standalone: true,
+    embeddedFontDataUri,
+  });
+  return { stats, summary, svg, standaloneSvg };
+}
+
 // 使用 esbuild 编译 JSX 并渲染
-async function buildPages(posts, css) {
+async function buildPages(posts, css, modChart) {
   // 生成渲染脚本
   const renderScript = `
 import React from 'react';
@@ -541,9 +558,10 @@ import { htmlTemplate } from '../src/templates/html.js';
 const posts = ${JSON.stringify(posts)};
 const projects = ${JSON.stringify(allProjects)};
 const css = ${JSON.stringify(css)};
+const modChart = ${JSON.stringify({ svg: modChart.svg, latestDate: modChart.summary.latestDate, total: modChart.summary.total })};
 
 // 生成首页
-const homeContent = renderToString(React.createElement(HomePage, { posts }));
+const homeContent = renderToString(React.createElement(HomePage, { posts, modChart }));
 const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -591,7 +609,8 @@ const homeHtml = htmlTemplate({
   css,
   description: '王雨峰的个人博客，放自己做的 AI 工具、游戏与模组、数据专题，以及关于 AI、存储和生活的文章。',
   url: '/',
-  jsonLd: homeJsonLd
+  jsonLd: homeJsonLd,
+  extraHead: '<link rel="preload" href="/fonts/xiaolai-chart.woff" as="font" type="font/woff" crossorigin>'
 });
 console.log('HOME:' + JSON.stringify(homeHtml));
 
@@ -839,6 +858,7 @@ The homepage is the best human-readable overview. For automated reading, prefer 
 - [Stellaris text wiki / 群星文本百科](https://stellaris.wangyufeng.org/llms.txt): Complete 4.5.2 official English/Chinese text corpus, scope and lookup guide.
 - [Stellaris JSON catalog](https://stellaris.wangyufeng.org/catalog.json): Every source group, lossless Markdown/JSON exports and exact namespace:key lookup shards.
 - [Paradox mod lore wiki llms.txt / P 社 Mod 百科](https://lore.wangyufeng.org/llms.txt): Multilingual encyclopedia of EU5, EU4, CK3, and Victoria 3 mods, with Markdown negotiation and data endpoints.
+- [Paradox mods subscription history JSON](${SITE_URL}/paradox-mod-stats.json): Weekly updated Steam Workshop subscription history for h2o's Paradox mods series (SVG chart: ${SITE_URL}/paradox-mod-subs.svg).
 
 ## Featured works
 
@@ -946,10 +966,14 @@ async function build() {
   setupDirs();
   const posts = readPosts();
   const css = readCSS();
+  const modChart = buildModChartData();
 
   console.log(`Found ${posts.length} posts\n`);
 
-  await buildPages(posts, css);
+  await buildPages(posts, css, modChart);
+  fs.writeFileSync(path.join(DIST_DIR, 'paradox-mod-subs.svg'), modChart.standaloneSvg, 'utf-8');
+  fs.writeFileSync(path.join(DIST_DIR, 'paradox-mod-stats.json'), JSON.stringify(modChart.stats, null, 2) + '\n', 'utf-8');
+  console.log(`✓ paradox-mod-subs.svg & paradox-mod-stats.json (total=${modChart.summary.total.toLocaleString('en-US')})`);
   copyImages(posts);
   buildCustomPosts(posts);
   copyPublicFiles();

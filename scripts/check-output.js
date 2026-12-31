@@ -52,4 +52,7 @@ assert.deepEqual(fullData, originalData, 'Full radar snapshot must remain lossle
 const displayData = JSON.parse(fs.readFileSync(path.join(dist, 'storage-radar/data.json'), 'utf8'));
 for (const key of ['daily_authors', 'watch_daily_authors', 'metrics', 'coverage', 'market']) assert.deepEqual(displayData[key], originalData[key], `Radar data changed: ${key}`);
 assert.ok(fs.statSync(path.join(dist, 'storage-radar/index.html')).size < 100_000, 'Radar HTML grew unexpectedly');
+assert.ok(fs.readFileSync(path.join(dist, 'paradox-mod-subs.svg'), 'utf8').startsWith('<svg '), 'Paradox mod chart SVG missing');
+assert.ok(fs.statSync(path.join(dist, 'fonts/xiaolai-chart.woff')).size > 10_000, 'Paradox mod chart font missing');
+assert.ok(JSON.parse(fs.readFileSync(path.join(dist, 'paradox-mod-stats.json'), 'utf8')).history.length >= 62, 'Paradox mod stats history incomplete');
 console.log(`Verified ${pages} HTML pages, ${redirects} legacy redirects, ${locations.length} sitemap URLs, vendor checksums and lossless radar data.`);

@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "XiaolaiChart";
+  src: url("/fonts/xiaolai-chart.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* 纸张、墨色、篝火余烬（文章页与全站基底） */
 
 :root {
@@ -96,14 +104,91 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
 .home-grid {
   display: grid;
   grid-template-columns: 380px minmax(0, 1fr) 240px;
-  gap: 46px;
+  gap: 36px 46px;
   align-items: start;
 }
 
 /* 首页三栏跟随整页一起滚动 */
-.home-side,
+.home-side {
+  position: static;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.home-mod-chart {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+.home-feed {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
 .home-notes-col {
   position: static;
+  grid-column: 3;
+  grid-row: 2;
+  min-width: 0;
+}
+
+/* ---- P 社 Mod 订阅量手绘趋势卡 ---- */
+.mod-chart-card {
+  background: #fdfbf5;
+  border: 1.5px solid var(--sp-line2);
+  border-radius: 6px;
+  padding: 10px 10px 8px;
+  box-shadow: 3px 3px 0 rgba(44, 36, 23, 0.12);
+}
+.mod-chart-canvas {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.mod-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: "XiaolaiChart", "Hannotate SC", "Wawati SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.mod-chart-legend-link text {
+  transition: fill 0.15s ease;
+}
+.mod-chart-legend-link:hover text {
+  fill: var(--sp-fire);
+}
+.mod-chart-legend-link:hover circle {
+  stroke-width: 7.5;
+}
+.mod-chart-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 6px;
+  padding: 7px 6px 0;
+  border-top: 1px dashed var(--sp-line);
+  font-family: var(--sp-cn);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--sp-ink3);
+}
+.mod-chart-meta time {
+  font-family: var(--sp-mono);
+  font-size: 11px;
+}
+.mod-chart-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--sp-cn);
+  font-size: 11.5px;
+}
+.mod-chart-links a {
+  color: var(--sp-ink2);
+}
+.mod-chart-links a:hover {
+  color: var(--sp-fire);
 }
 
 /* ---- 头部：篝火 + 身份 ---- */
@@ -674,11 +759,24 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
 
 @media (max-width: 1100px) {
   .home-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 32px 38px;
+  }
+  .home-side {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .home-mod-chart {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .home-feed {
+    grid-column: 2;
+    grid-row: 2;
   }
   .home-notes-col {
     grid-column: 1 / -1;
+    grid-row: 3;
     position: static;
     border-top: 1px solid var(--sp-line);
     padding-top: 22px;
@@ -692,12 +790,43 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
 
 @media (max-width: 860px) {
   .home-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
   }
-  .home-side,
+  .home-side {
+    display: contents;
+  }
+  .home-header {
+    order: 1;
+    margin-bottom: 0;
+  }
+  .home-mod-chart {
+    order: 2;
+  }
+  .home-works {
+    order: 3;
+    margin-top: 0;
+  }
+  .home-feed {
+    order: 4;
+  }
   .home-notes-col {
+    order: 5;
     position: static;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .home-garage {
+    order: 6;
+    margin-top: 0;
+  }
+  .home-friends {
+    order: 7;
+    margin-top: 0;
+  }
+  .note-list {
+    columns: 1;
   }
 }
 
@@ -707,6 +836,9 @@ body:has(.layout-home) a:hover { color: var(--sp-fire); text-decoration: none; }
   }
   .layout-home {
     padding: 36px 22px 40px;
+  }
+  .mod-chart-card {
+    padding: 8px 6px 6px;
   }
   .home-name {
     font-size: 30px;

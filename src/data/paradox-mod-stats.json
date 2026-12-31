@@ -1,0 +1,828 @@
+{
+  "title": "h2o的p社系列MOD订阅量",
+  "updatedAt": "2026-12-31T19:16:33+08:00",
+  "source": "Steam Workshop GetPublishedFileDetails",
+  "series": [
+    {
+      "key": "eu5_tiles",
+      "label": "EU5 地块",
+      "ids": [
+        "3830305546"
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3830305546",
+      "fill": "#edb7ac",
+      "edge": "#6e4943",
+      "dotFill": "#e8a598",
+      "dotEdge": "#5c3a34"
+    },
+    {
+      "key": "eu4_provinces",
+      "label": "EU4 省份",
+      "ids": [
+        "3833082096"
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3833082096",
+      "fill": "#f5d9a1",
+      "edge": "#7c6333",
+      "dotFill": "#f2d08b",
+      "dotEdge": "#665229"
+    },
+    {
+      "key": "eu5_chars",
+      "label": "EU5 人物",
+      "ids": [
+        "3833397845"
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3833397845",
+      "fill": "#b8d6b8",
+      "edge": "#3f6343",
+      "dotFill": "#a6cca8",
+      "dotEdge": "#2f5434"
+    },
+    {
+      "key": "eu5_desc",
+      "label": "EU5 描述扩展",
+      "ids": [
+        "3838927963"
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3838927963",
+      "fill": "#b0cde2",
+      "edge": "#3d5c75",
+      "dotFill": "#9cc0dc",
+      "dotEdge": "#2d4b63"
+    },
+    {
+      "key": "ck3_desc",
+      "label": "CK3 更多词条",
+      "ids": [
+        "3846107142"
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3846107142",
+      "fill": "#d0b8dd",
+      "edge": "#5f476e",
+      "dotFill": "#c5a8d6",
+      "dotEdge": "#4e375e"
+    },
+    {
+      "key": "v3_desc",
+      "label": "维多利亚 3",
+      "ids": [
+        "3845677160"
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3845677160",
+      "fill": "#edc1d0",
+      "edge": "#7e4c5e",
+      "dotFill": "#e9b2c5",
+      "dotEdge": "#6e3b4d"
+    },
+    {
+      "key": "other",
+      "labelTemplate": "其他 {count} 款",
+      "ids": [
+        "3864936534",
+        "3865758641",
+        "3849137947",
+        "3850135812",
+        "3850135961",
+        "3850135559",
+        "3855726444",
+        "3850680370",
+        "3850680378"
+      ],
+      "url": "https://lore.wangyufeng.org/",
+      "fill": "#dbd8cf",
+      "edge": "#59554c",
+      "dotFill": "#d2cec4",
+      "dotEdge": "#59554c"
+    }
+  ],
+  "mods": {
+    "3830305546": {
+      "key": "eu5_tiles",
+      "name": "EU5 地块",
+      "subscriptions": 6055,
+      "favorited": 288,
+      "views": 13630
+    },
+    "3833082096": {
+      "key": "eu4_provinces",
+      "name": "EU4 省份",
+      "subscriptions": 1859,
+      "favorited": 169,
+      "views": 6914
+    },
+    "3833397845": {
+      "key": "eu5_chars",
+      "name": "EU5 人物",
+      "subscriptions": 2995,
+      "favorited": 137,
+      "views": 4659
+    },
+    "3838927963": {
+      "key": "eu5_desc",
+      "name": "EU5 描述扩展",
+      "subscriptions": 2302,
+      "favorited": 104,
+      "views": 3334
+    },
+    "3845677160": {
+      "key": "v3_desc",
+      "name": "维多利亚 3",
+      "subscriptions": 2867,
+      "favorited": 192,
+      "views": 6738
+    },
+    "3846107142": {
+      "key": "ck3_desc",
+      "name": "CK3 更多词条",
+      "subscriptions": 4165,
+      "favorited": 360,
+      "views": 8584
+    },
+    "3849137947": {
+      "key": "eu5_buildview",
+      "name": "EU5 扩展建造视图",
+      "subscriptions": 92,
+      "favorited": 5,
+      "views": 217
+    },
+    "3850135559": {
+      "key": "eu5_wiki",
+      "name": "EU5 Read on Wiki",
+      "subscriptions": 30,
+      "favorited": 5,
+      "views": 122
+    },
+    "3850135812": {
+      "key": "ck3_wiki",
+      "name": "CK3 Read on Wiki",
+      "subscriptions": 68,
+      "favorited": 20,
+      "views": 337
+    },
+    "3850135961": {
+      "key": "v3_wiki",
+      "name": "V3 Read on Wiki",
+      "subscriptions": 26,
+      "favorited": 4,
+      "views": 114
+    },
+    "3850680370": {
+      "key": "eu4_gp_en",
+      "name": "EU4 伟大工程 EN",
+      "subscriptions": 6,
+      "favorited": 0,
+      "views": 35
+    },
+    "3850680378": {
+      "key": "eu4_gp_zh",
+      "name": "EU4 伟大工程 ZH",
+      "subscriptions": 8,
+      "favorited": 0,
+      "views": 48
+    },
+    "3855726444": {
+      "key": "ck3_culture",
+      "name": "CK3 自定义文化",
+      "subscriptions": 54,
+      "favorited": 18,
+      "views": 289
+    },
+    "3864936534": {
+      "key": "eu5_events",
+      "name": "EU5 更多历史事件",
+      "subscriptions": 419,
+      "favorited": 32,
+      "views": 950
+    },
+    "3865758641": {
+      "key": "ck3_events",
+      "name": "CK3 更多历史事件",
+      "subscriptions": 235,
+      "favorited": 39,
+      "views": 680
+    }
+  },
+  "history": [
+    {
+      "date": "2026-10-31",
+      "eu5_tiles": 0,
+      "eu4_provinces": 0,
+      "eu5_chars": 0,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-01",
+      "eu5_tiles": 483,
+      "eu4_provinces": 0,
+      "eu5_chars": 0,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-02",
+      "eu5_tiles": 1118,
+      "eu4_provinces": 0,
+      "eu5_chars": 0,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-03",
+      "eu5_tiles": 1513,
+      "eu4_provinces": 0,
+      "eu5_chars": 0,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-04",
+      "eu5_tiles": 1812,
+      "eu4_provinces": 11,
+      "eu5_chars": 0,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-05",
+      "eu5_tiles": 2074,
+      "eu4_provinces": 156,
+      "eu5_chars": 0,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-06",
+      "eu5_tiles": 2312,
+      "eu4_provinces": 277,
+      "eu5_chars": 52,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-07",
+      "eu5_tiles": 2524,
+      "eu4_provinces": 399,
+      "eu5_chars": 186,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-08",
+      "eu5_tiles": 2684,
+      "eu4_provinces": 493,
+      "eu5_chars": 310,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-09",
+      "eu5_tiles": 2825,
+      "eu4_provinces": 636,
+      "eu5_chars": 523,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-10",
+      "eu5_tiles": 2910,
+      "eu4_provinces": 741,
+      "eu5_chars": 611,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-11",
+      "eu5_tiles": 2988,
+      "eu4_provinces": 845,
+      "eu5_chars": 740,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-12",
+      "eu5_tiles": 3066,
+      "eu4_provinces": 945,
+      "eu5_chars": 895,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-13",
+      "eu5_tiles": 3179,
+      "eu4_provinces": 953,
+      "eu5_chars": 1025,
+      "eu5_desc": 0,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-14",
+      "eu5_tiles": 3270,
+      "eu4_provinces": 971,
+      "eu5_chars": 1063,
+      "eu5_desc": 45,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-15",
+      "eu5_tiles": 3377,
+      "eu4_provinces": 1009,
+      "eu5_chars": 1181,
+      "eu5_desc": 380,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-16",
+      "eu5_tiles": 3475,
+      "eu4_provinces": 1063,
+      "eu5_chars": 1288,
+      "eu5_desc": 561,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-17",
+      "eu5_tiles": 3517,
+      "eu4_provinces": 1058,
+      "eu5_chars": 1319,
+      "eu5_desc": 694,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-18",
+      "eu5_tiles": 3571,
+      "eu4_provinces": 1065,
+      "eu5_chars": 1376,
+      "eu5_desc": 808,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-19",
+      "eu5_tiles": 3636,
+      "eu4_provinces": 1075,
+      "eu5_chars": 1425,
+      "eu5_desc": 904,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-20",
+      "eu5_tiles": 3695,
+      "eu4_provinces": 1080,
+      "eu5_chars": 1477,
+      "eu5_desc": 1012,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-21",
+      "eu5_tiles": 3769,
+      "eu4_provinces": 1097,
+      "eu5_chars": 1526,
+      "eu5_desc": 1108,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-22",
+      "eu5_tiles": 3824,
+      "eu4_provinces": 1103,
+      "eu5_chars": 1557,
+      "eu5_desc": 1145,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-23",
+      "eu5_tiles": 3893,
+      "eu4_provinces": 1120,
+      "eu5_chars": 1617,
+      "eu5_desc": 1208,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-24",
+      "eu5_tiles": 3929,
+      "eu4_provinces": 1123,
+      "eu5_chars": 1638,
+      "eu5_desc": 1231,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-25",
+      "eu5_tiles": 3984,
+      "eu4_provinces": 1139,
+      "eu5_chars": 1670,
+      "eu5_desc": 1262,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-26",
+      "eu5_tiles": 4001,
+      "eu4_provinces": 1141,
+      "eu5_chars": 1683,
+      "eu5_desc": 1275,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-27",
+      "eu5_tiles": 4068,
+      "eu4_provinces": 1157,
+      "eu5_chars": 1717,
+      "eu5_desc": 1318,
+      "ck3_desc": 0,
+      "v3_desc": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-11-28",
+      "eu5_tiles": 4092,
+      "eu4_provinces": 1165,
+      "eu5_chars": 1751,
+      "eu5_desc": 1351,
+      "ck3_desc": 23,
+      "v3_desc": 8,
+      "other": 0
+    },
+    {
+      "date": "2026-11-29",
+      "eu5_tiles": 4166,
+      "eu4_provinces": 1184,
+      "eu5_chars": 1794,
+      "eu5_desc": 1398,
+      "ck3_desc": 72,
+      "v3_desc": 20,
+      "other": 0
+    },
+    {
+      "date": "2026-11-30",
+      "eu5_tiles": 4228,
+      "eu4_provinces": 1209,
+      "eu5_chars": 1825,
+      "eu5_desc": 1435,
+      "ck3_desc": 264,
+      "v3_desc": 42,
+      "other": 0
+    },
+    {
+      "date": "2026-12-01",
+      "eu5_tiles": 4275,
+      "eu4_provinces": 1246,
+      "eu5_chars": 1857,
+      "eu5_desc": 1461,
+      "ck3_desc": 495,
+      "v3_desc": 104,
+      "other": 0
+    },
+    {
+      "date": "2026-12-02",
+      "eu5_tiles": 4348,
+      "eu4_provinces": 1278,
+      "eu5_chars": 1871,
+      "eu5_desc": 1482,
+      "ck3_desc": 847,
+      "v3_desc": 194,
+      "other": 0
+    },
+    {
+      "date": "2026-12-03",
+      "eu5_tiles": 4419,
+      "eu4_provinces": 1283,
+      "eu5_chars": 1923,
+      "eu5_desc": 1530,
+      "ck3_desc": 1397,
+      "v3_desc": 464,
+      "other": 6
+    },
+    {
+      "date": "2026-12-04",
+      "eu5_tiles": 4452,
+      "eu4_provinces": 1315,
+      "eu5_chars": 1938,
+      "eu5_desc": 1549,
+      "ck3_desc": 1969,
+      "v3_desc": 693,
+      "other": 8
+    },
+    {
+      "date": "2026-12-05",
+      "eu5_tiles": 4490,
+      "eu4_provinces": 1334,
+      "eu5_chars": 1960,
+      "eu5_desc": 1552,
+      "ck3_desc": 2568,
+      "v3_desc": 1038,
+      "other": 14
+    },
+    {
+      "date": "2026-12-06",
+      "eu5_tiles": 4597,
+      "eu4_provinces": 1407,
+      "eu5_chars": 1996,
+      "eu5_desc": 1591,
+      "ck3_desc": 2977,
+      "v3_desc": 1245,
+      "other": 39
+    },
+    {
+      "date": "2026-12-07",
+      "eu5_tiles": 4741,
+      "eu4_provinces": 1412,
+      "eu5_chars": 2065,
+      "eu5_desc": 1645,
+      "ck3_desc": 3142,
+      "v3_desc": 1418,
+      "other": 51
+    },
+    {
+      "date": "2026-12-08",
+      "eu5_tiles": 4777,
+      "eu4_provinces": 1439,
+      "eu5_chars": 2084,
+      "eu5_desc": 1667,
+      "ck3_desc": 3279,
+      "v3_desc": 1530,
+      "other": 69
+    },
+    {
+      "date": "2026-12-09",
+      "eu5_tiles": 4799,
+      "eu4_provinces": 1465,
+      "eu5_chars": 2097,
+      "eu5_desc": 1676,
+      "ck3_desc": 3377,
+      "v3_desc": 1613,
+      "other": 75
+    },
+    {
+      "date": "2026-12-10",
+      "eu5_tiles": 4862,
+      "eu4_provinces": 1478,
+      "eu5_chars": 2141,
+      "eu5_desc": 1713,
+      "ck3_desc": 3387,
+      "v3_desc": 1684,
+      "other": 90
+    },
+    {
+      "date": "2026-12-11",
+      "eu5_tiles": 4895,
+      "eu4_provinces": 1505,
+      "eu5_chars": 2168,
+      "eu5_desc": 1734,
+      "ck3_desc": 3396,
+      "v3_desc": 1758,
+      "other": 97
+    },
+    {
+      "date": "2026-12-12",
+      "eu5_tiles": 4952,
+      "eu4_provinces": 1548,
+      "eu5_chars": 2206,
+      "eu5_desc": 1756,
+      "ck3_desc": 3409,
+      "v3_desc": 1818,
+      "other": 105
+    },
+    {
+      "date": "2026-12-13",
+      "eu5_tiles": 5021,
+      "eu4_provinces": 1618,
+      "eu5_chars": 2238,
+      "eu5_desc": 1783,
+      "ck3_desc": 3465,
+      "v3_desc": 1874,
+      "other": 115
+    },
+    {
+      "date": "2026-12-14",
+      "eu5_tiles": 5071,
+      "eu4_provinces": 1653,
+      "eu5_chars": 2290,
+      "eu5_desc": 1824,
+      "ck3_desc": 3536,
+      "v3_desc": 1929,
+      "other": 125
+    },
+    {
+      "date": "2026-12-15",
+      "eu5_tiles": 5118,
+      "eu4_provinces": 1638,
+      "eu5_chars": 2317,
+      "eu5_desc": 1835,
+      "ck3_desc": 3583,
+      "v3_desc": 1994,
+      "other": 146
+    },
+    {
+      "date": "2026-12-16",
+      "eu5_tiles": 5233,
+      "eu4_provinces": 1672,
+      "eu5_chars": 2389,
+      "eu5_desc": 1886,
+      "ck3_desc": 3587,
+      "v3_desc": 2047,
+      "other": 163
+    },
+    {
+      "date": "2026-12-17",
+      "eu5_tiles": 5278,
+      "eu4_provinces": 1721,
+      "eu5_chars": 2431,
+      "eu5_desc": 1915,
+      "ck3_desc": 3643,
+      "v3_desc": 2088,
+      "other": 169
+    },
+    {
+      "date": "2026-12-18",
+      "eu5_tiles": 5334,
+      "eu4_provinces": 1728,
+      "eu5_chars": 2477,
+      "eu5_desc": 1951,
+      "ck3_desc": 3666,
+      "v3_desc": 2110,
+      "other": 180
+    },
+    {
+      "date": "2026-12-19",
+      "eu5_tiles": 5381,
+      "eu4_provinces": 1741,
+      "eu5_chars": 2500,
+      "eu5_desc": 1969,
+      "ck3_desc": 3694,
+      "v3_desc": 2175,
+      "other": 194
+    },
+    {
+      "date": "2026-12-20",
+      "eu5_tiles": 5461,
+      "eu4_provinces": 1756,
+      "eu5_chars": 2565,
+      "eu5_desc": 2007,
+      "ck3_desc": 3760,
+      "v3_desc": 2276,
+      "other": 218
+    },
+    {
+      "date": "2026-12-21",
+      "eu5_tiles": 5503,
+      "eu4_provinces": 1769,
+      "eu5_chars": 2605,
+      "eu5_desc": 2042,
+      "ck3_desc": 3748,
+      "v3_desc": 2308,
+      "other": 219
+    },
+    {
+      "date": "2026-12-22",
+      "eu5_tiles": 5554,
+      "eu4_provinces": 1775,
+      "eu5_chars": 2623,
+      "eu5_desc": 2052,
+      "ck3_desc": 3781,
+      "v3_desc": 2339,
+      "other": 225
+    },
+    {
+      "date": "2026-12-23",
+      "eu5_tiles": 5588,
+      "eu4_provinces": 1786,
+      "eu5_chars": 2671,
+      "eu5_desc": 2065,
+      "ck3_desc": 3817,
+      "v3_desc": 2393,
+      "other": 231
+    },
+    {
+      "date": "2026-12-24",
+      "eu5_tiles": 5631,
+      "eu4_provinces": 1814,
+      "eu5_chars": 2703,
+      "eu5_desc": 2101,
+      "ck3_desc": 3873,
+      "v3_desc": 2455,
+      "other": 233
+    },
+    {
+      "date": "2026-12-25",
+      "eu5_tiles": 5679,
+      "eu4_provinces": 1804,
+      "eu5_chars": 2735,
+      "eu5_desc": 2120,
+      "ck3_desc": 3862,
+      "v3_desc": 2508,
+      "other": 237
+    },
+    {
+      "date": "2026-12-26",
+      "eu5_tiles": 5734,
+      "eu4_provinces": 1809,
+      "eu5_chars": 2764,
+      "eu5_desc": 2149,
+      "ck3_desc": 3891,
+      "v3_desc": 2562,
+      "other": 242
+    },
+    {
+      "date": "2026-12-27",
+      "eu5_tiles": 5778,
+      "eu4_provinces": 1820,
+      "eu5_chars": 2795,
+      "eu5_desc": 2170,
+      "ck3_desc": 3922,
+      "v3_desc": 2615,
+      "other": 246
+    },
+    {
+      "date": "2026-12-28",
+      "eu5_tiles": 5844,
+      "eu4_provinces": 1840,
+      "eu5_chars": 2839,
+      "eu5_desc": 2189,
+      "ck3_desc": 4018,
+      "v3_desc": 2668,
+      "other": 250
+    },
+    {
+      "date": "2026-12-29",
+      "eu5_tiles": 5895,
+      "eu4_provinces": 1843,
+      "eu5_chars": 2875,
+      "eu5_desc": 2226,
+      "ck3_desc": 4074,
+      "v3_desc": 2741,
+      "other": 377
+    },
+    {
+      "date": "2026-12-30",
+      "eu5_tiles": 5939,
+      "eu4_provinces": 1839,
+      "eu5_chars": 2907,
+      "eu5_desc": 2242,
+      "ck3_desc": 4106,
+      "v3_desc": 2777,
+      "other": 542
+    },
+    {
+      "date": "2026-12-31",
+      "eu5_tiles": 6055,
+      "eu4_provinces": 1859,
+      "eu5_chars": 2995,
+      "eu5_desc": 2302,
+      "ck3_desc": 4165,
+      "v3_desc": 2867,
+      "other": 938
+    }
+  ]
+}

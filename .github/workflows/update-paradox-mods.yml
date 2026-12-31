@@ -1,0 +1,61 @@
+name: Update Paradox mod stats
+
+on:
+  schedule:
+    # Every Monday 09:00 UTC+8 (01:00 UTC)
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-paradox-mods
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Checkout blog
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24'
+
+      - name: Fetch latest Steam Workshop subscriptions
+        run: node --use-env-proxy scripts/update-paradox-mod-stats.js
+
+      - name: Commit and push updated stats
+        id: commit
+        run: |
+          if git diff --quiet src/data/paradox-mod-stats.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DATE="$(node -e "const d=JSON.parse(require('fs').readFileSync('src/data/paradox-mod-stats.json','utf8'));console.log(d.history[d.history.length-1].date)")"
+          git config user.name "wangyufeng"
+          git config user.email "alanwang424@gmail.com"
+          git add src/data/paradox-mod-stats.json
+          git commit -m "stats: refresh Paradox mods subscriptions (${DATE})"
+          git pull --rebase origin main
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.update.outputs.sha }}
+    secrets: inherit

@@ -202,6 +202,12 @@ fs.writeFileSync(path.join(dist, '_headers'), `/ball-moving/assets/*
   Cache-Control: public, max-age=31536000, immutable
 /storage-radar/avatars/*
   Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/paradox-mod-subs.svg
+  Cache-Control: public, max-age=3600
+/paradox-mod-stats.json
+  Cache-Control: public, max-age=3600
 /favicon.ico
   Cache-Control: public, max-age=604800
 /robots.txt

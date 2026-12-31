@@ -3,7 +3,7 @@ import { Layout } from './Layout.jsx';
 import { allProjects, workGroups } from '../data/projects.js';
 import { friendLinks } from '../data/friends.js';
 
-export function HomePage({ posts }) {
+export function HomePage({ posts, modChart }) {
   // 专题页面 = 自定义 HTML 页面，去掉已在作品 / 车库杂物里出现的；文章 = markdown
   const projectUrls = new Set(allProjects.map((p) => p.url));
   const pages = posts.filter((p) => p.type === 'custom' && !projectUrls.has(`https://wangyufeng.org${p.url}`));
@@ -89,6 +89,28 @@ export function HomePage({ posts }) {
             </ul>
           </section>
         </aside>
+
+        {/* 顶部主展示：P 社系列 Mod 订阅量趋势图（跨中右两列，移动端紧跟站点标题） */}
+        {modChart && (
+          <section className="home-mod-chart" aria-label="P 社系列 Mod 订阅量趋势">
+            <figure className="mod-chart-card">
+              <div
+                className="mod-chart-canvas"
+                dangerouslySetInnerHTML={{ __html: modChart.svg }}
+              />
+              <figcaption className="mod-chart-foot">
+                <span className="mod-chart-meta">
+                  每周自动同步 Steam 创意工坊 · <time dateTime={modChart.latestDate}>{modChart.latestDate.replace(/-/g, '.')}</time>
+                </span>
+                <span className="mod-chart-links">
+                  <a href="https://lore.wangyufeng.org/" target="_blank" rel="noopener noreferrer">模组百科 ↗</a>
+                  <a href="/posts/20261202.html">复盘</a>
+                  <a href="/paradox-mod-subs.svg" target="_blank" rel="noopener noreferrer">原图</a>
+                </span>
+              </figcaption>
+            </figure>
+          </section>
+        )}
 
         {/* 第二列：文章 */}
         <main className="home-feed">
