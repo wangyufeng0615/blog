@@ -1,6 +1,6 @@
 {
   "title": "h2o的p社系列MOD订阅量",
-  "updatedAt": "2026-12-31T19:16:33+08:00",
+  "updatedAt": "2026-12-31T19:19:07+08:00",
   "source": "Steam Workshop GetPublishedFileDetails",
   "series": [
     {
@@ -128,7 +128,7 @@
     "3845677160": {
       "key": "v3_desc",
       "name": "维多利亚 3",
-      "subscriptions": 2867,
+      "subscriptions": 2868,
       "favorited": 192,
       "views": 6738
     },
@@ -191,9 +191,9 @@
     "3864936534": {
       "key": "eu5_events",
       "name": "EU5 更多历史事件",
-      "subscriptions": 419,
+      "subscriptions": 420,
       "favorited": 32,
-      "views": 950
+      "views": 952
     },
     "3865758641": {
       "key": "ck3_events",
@@ -821,8 +821,8 @@
       "eu5_chars": 2995,
       "eu5_desc": 2302,
       "ck3_desc": 4165,
-      "v3_desc": 2867,
-      "other": 938
+      "v3_desc": 2868,
+      "other": 939
     }
   ]
 }
